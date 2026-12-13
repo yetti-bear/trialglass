@@ -1,0 +1,65 @@
+TrialGlass™ — Global Clinical-Trial Outcome-Switching & Serious-Adverse-Event Counter-Protocol
+Copyright (C) 2026 Jordan R.D. Yettick (ORCID: 0009-0006-9083-3314). All Rights Not Expressly Granted Are Reserved.
+
+1. SOFTWARE SOURCE CODE LICENSE (GNU AGPL-3.0-only + Commercial Dual-License Reservation)
+   All original software source, build, configuration, and UI code in this repository
+   (`trialglass/pipeline/`, `trialglass/cloud/`, `trialglass/web/`, `trialglass/extension/`,
+   `scripts/`, and `.github/`, excluding compiled dataset files and bundled third-party libraries
+   noted in Section 4) is made available to the public under the GNU Affero General Public License
+   v3.0 only (`AGPL-3.0-only`; see `LICENSE`).
+   Under `AGPL-3.0-only`, third parties remain free to run the open-source software independently
+   against public U.S. government APIs in compliance with `AGPL-3.0-only`.
+
+   COMMERCIAL DUAL-LICENSING RESERVATION:
+   Organizations or commercial entities wishing to integrate, host, or distribute any portion
+   of Jordan R.D. Yettick's original TrialGlass™ software inside a closed-source, proprietary,
+   or non-AGPL-3.0 product or networked SaaS service must obtain a separate written commercial
+   license from the sole copyright holder, Jordan R.D. Yettick (jordan@yettibear.com; see
+   COMMERCIAL_LICENSING.md or https://github.com/yetti-bear/trialglass).
+
+2. DATASET COMPILATION, STRUCTURED AUDIT ANNOTATIONS & PREPRINT LICENSE (CC-BY-NC-4.0)
+   Jordan R.D. Yettick's original selection, arrangement, structured Zarin/CONSORT 5-element
+   classifications, audit rationales, benchmark analytics (`trialglass/BENCHMARK_REPORT.md`),
+   and preprint manuscript/figures (`trialglass/manuscript/**`) across the compiled dataset
+   releases (`trialglass/data_corpus/**`, `trialglass/dataset_release/**`, and
+   `trialglass/public_shards/**`) are licensed as a compilation under the Creative Commons
+   Attribution-NonCommercial 4.0 International License (`CC-BY-NC-4.0`; full verbatim legalcode
+   in `trialglass/dataset_release/LICENSE-DATA` and `trialglass/data_corpus/LICENSE-DATA`).
+
+   UPSTREAM PUBLIC-DOMAIN & THIRD-PARTY QUOTE CARVE-OUT (CC-BY-NC-4.0 Section 2(a)(4)):
+   Consistent with `CC-BY-NC-4.0` Section 2(a)(4), the `CC-BY-NC-4.0` compilation license and
+   any commercial compilation license apply strictly to Jordan R.D. Yettick's original
+   compilation and analytic annotations and never assert or re-license copyright over:
+   (a) U.S. federal government public-domain records (`17 U.S.C. § 105`, `ClinicalTrials.gov`,
+       `NLM PubMed` bibliographic metadata, and `openFDA`),
+   (b) `CTTI AACT` (*Aggregate Analysis of ClinicalTrials.gov*) relational snapshots,
+   (c) `Oxford COMPare` ground-truth coding sheets (`CC-BY-4.0`, Goldacre et al., Trials 2019; 20:118),
+   (d) Open-access article sections from `CC-BY` and `CC0` publications verified via NIH NLM's
+       authoritative `pmc-oa-opendata` manifest (which remain governed exclusively by their upstream
+       `CC-BY` or `CC0` open licenses—NOT restricted by the `CC-BY-NC-4.0` NonCommercial compilation
+       term—and carry full per-record author, citation, and license attribution), or
+   (e) Short (`<= 300`-character) byte-exact `verbatim_quote` verification substrings extracted
+       from biomedical publications, each of which retains its upstream rights, author attribution
+       (where present in upstream bibliographic metadata), and license code (`nih_license_code` /
+       `pmc_license` recorded per record).
+
+3. TRADEMARK NOTICE
+   `TrialGlass™` and the `TG` Evidence Integrity mark are trademarks of Jordan R.D. Yettick.
+   Neither the `AGPL-3.0-only` software license nor the `CC-BY-NC-4.0` compilation license grants
+   permission to market or brand modified forks or third-party services as official `TrialGlass™`
+   products or audits (`AGPL-3.0` Section 7(e)).
+
+4. THIRD-PARTY OPEN-SOURCE SOFTWARE & OPEN-SCIENCE DATA ATTRIBUTIONS
+   - Mozilla `PDF.js` (`pdfjs-dist@6.5.438/legacy/build/*` vendored byte-identically):
+     - `trialglass/web/assets/pdf.min.mjs` (`SHA-256: 522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42`)
+     - `trialglass/web/assets/pdf.worker.min.mjs` (`SHA-256: b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31`)
+     Copyright Mozilla and individual contributors; licensed under the Apache License, Version 2.0
+     (https://www.apache.org/licenses/LICENSE-2.0; compatible with `AGPL-3.0`).
+   - The COMPare Trials Project (Development Set Benchmark, `N = 49`):
+     Goldacre B, Drysdale H, Dale A, Milosevic I, Slade E, Hartley P, Marston C, Powell-Smith A, Heneghan C, Mahtani KR.
+     COMPare: a prospective cohort study correcting and monitoring 58 misreported trials in real time.
+     Trials 2019; 20:118 (https://doi.org/10.1186/s13063-019-3173-2; `CC-BY-4.0`).
+   - Clinical Trials Transformation Initiative (`CTTI`) Aggregate Analysis of ClinicalTrials.gov (`AACT`):
+     Monthly pipe-delimited snapshots (`2017–2026`, https://aact.ctti-clinicaltrials.org).
+   - U.S. National Library of Medicine (`ClinicalTrials.gov`, `PubMed`, `PMC Open Access Cloud Service`
+     `pmc-oa-opendata`) and U.S. Food and Drug Administration (`openFDA`).

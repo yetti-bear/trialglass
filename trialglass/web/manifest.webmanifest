@@ -1,0 +1,9 @@
+{
+  "name": "TrialGlass — Clinical Trial Outcome & Safety Counter-Protocol",
+  "short_name": "TrialGlass",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0f2942",
+  "description": "Zero-server k-anonymous clinical-trial outcome-switching and Serious Adverse Event counter-protocol with air-gapped local peer-review auditing."
+}

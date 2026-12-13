@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{longtable}
+
+\title{\textbf{Longitudinal Outcome-Switching and Serious-Adverse-Event Auditing Across the 2017--2026 U.S. Federal Randomized Trial Census (TrialGlass\texttrademark{} v2.0.0)}}
+\author{Jordan R.D. Yettick (ORCID: \texttt{0009-0006-9083-3314}; \texttt{jordan@yettibear.com})\\\small Creator, TrialGlass\texttrademark{} Research Initiative (v2.0.0)\\\small Observatory: \url{https://trialglass.org} | Code: \url{https://github.com/yetti-bear/trialglass} (AGPL-3.0-only; Dataset: CC-BY-NC-4.0)}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background:} Undeclared primary-outcome switching and abstract omission of Serious Adverse Events (SAEs) distort clinical evidence synthesis. Manual protocol audits such as Oxford COMPare (\textit{Trials} 2019; 20:118; 67 trials, 1--7 hours/trial) \cite{goldacre2019compare} cannot scale continuously across federal registries.\\
+\textbf{Methods:} We conducted a 10-year longitudinal census (2017-01-05--2026-12-13) of completed randomized interventional \texttt{ClinicalTrials.gov} trials posting \texttt{adverseEventsModule} tables ($N = 20,135$ eligible studies; \textbf{8,280} census RCTs across \textbf{12,017} indexed trial-publication pairs: 5,430 Open-Access PMC JATS XML articles screened via NIH S3 \texttt{pmc-oa-opendata} licenses and 6,587 PubMed XML abstracts, keeping all 49 COMPare trials isolated as a development set). Studies were joined against \textbf{118} monthly \texttt{CTTI AACT} \texttt{design\_outcomes.txt} archives \cite{tasneem2012aact}, \texttt{milestones.txt} Period-1 \texttt{STARTED} denominators, and \texttt{drop\_withdrawals.txt} mortality rows. Schema-constrained extraction (\texttt{gemini-4-hydrogen}) decomposed Zarin/CONSORT 5-element endpoints \cite{zarin2011clinicaltrials,schulz2010consort} and typed all-cause SAE tuples \cite{tang2015comparison} under a 100\% deterministic Python byte-exact quote gate ($\ge 25$ chars), thresholded Hungarian bipartite co-primary matching, and integer-only SAE arithmetic.\\
+\textbf{Results:} Against human-adjudicated Oxford COMPare ($N = 49$), primary-discrepancy detection achieved \textbf{87.5\%} precision / \textbf{63.6\%} recall. On a locked census sample ($N = 250$, 0 COMPare overlap) compared against a blinded \texttt{gemini-3.8-flash} COMPare-rubric LLM reference, pipeline-vs-LLM-reference agreement was \textbf{70.0\%} precision (95\% Wilson CI 57.5--80.1\%) and \textbf{53.2\%} recall (95\% CI 42.3--63.8\%; 56.8\% recall on $N = 232$ scored pairs), with \textbf{48,068/48,068} (100.0\%) quotes verified byte-exact. Among 7,764 evaluated post-completion \texttt{PRIMARY} census pairs with pre-completion baselines (of 12,001 census pairs, excluding 3,721 substudy, 294 pre-completion, 157 retrospective-registration, and 65 unarchived-baseline pairs), the classifier flagged \textbf{1,954} (25.2\% unadjusted) primary-endpoint discrepancies. Across 6,931 non-overlapping safety tables (9,230,286 at-risk participants incl.\ cluster RCTs; 425,441 with SAEs; 230,640 deaths), \textbf{3,790/7,986} (47.5\%) post-completion census \texttt{PRIMARY} abstracts (6,456/12,017, 53.7\% overall) omitted posted numeric SAE totals.\\
+\textbf{Conclusions:} Monthly pre-completion registry archiving paired with deterministic quote and integer verification enables continuous, zero-server trial transparency (\url{https://trialglass.org}).
+\end{abstract}
+
+\section{Background \& Summary}
+Pre-registration of clinical-trial primary endpoints and public posting of structured Serious Adverse Event (SAE) tables are mandated by FDAAA 2007 (42 U.S.C. Section 282(j)) and ICMJE guidelines \cite{zarin2011clinicaltrials,chan2004empirical,tang2015comparison}. While Oxford COMPare \cite{goldacre2019compare} established manual protocol auditing across 67 trials (49 \texttt{NCT}-linked trials; 1 to 7 hours per trial), continuous manual auditing across tens of thousands of trials proved infeasible. \texttt{TrialGlass} v2.0.0 joins 118 monthly \texttt{CTTI AACT} \texttt{design\_outcomes.txt} snapshots (2017--2026) \cite{tasneem2012aact} with NIH NLM AWS S3 \texttt{pmc-oa-opendata} license cleanroom screening, thresholded Hungarian maximal bipartite co-primary matching, and deterministic integer SAE auditing across 8,280 2017--2026 census RCTs (8,294 total indexed RCTs), served via 8,192 Brotli static shards and a Two-Phase W3C CSP + dedicated Worker CSP air-gapped peer-review PDF tool.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture_and_scale.svg}
+\caption{TrialGlass v2.0.0 Longitudinal 118-Month AACT Architecture and Zero-Server Air-Gapped Delivery.}
+\end{figure}
+
+\section{Methods}
+\subsection{Non-Quota 2017--2026 Federal Census Discovery \& PRISMA/STROBE Attrition}
+All $N = 20,135$ completed interventional randomized studies on \texttt{ClinicalTrials.gov} (\texttt{PrimaryCompletionDate} $\ge$ 2017-01-05, results posted through 2026-12-13) with structured \texttt{adverseEventsModule} and \texttt{primaryOutcomes} were linked via \texttt{RESULT} references, PubMed \texttt{<DataBankList>} accession entries, and two-stage filtered \texttt{DERIVED} reports (excluding all Cochrane/systematic reviews, meta-analyses, protocols, and retractions), yielding 8,280 census RCTs (12,001 census publications), with the 49 COMPare (2015--2016) trials strictly isolated as the Development Set.
+
+\subsection{Longitudinal 118-Month CTTI AACT Baseline Warehouse \& NIH S3 Cleanroom}
+All 118 monthly \texttt{CTTI AACT} \texttt{design\_outcomes.txt} archives (2017-01-05..2026-12-13), \texttt{milestones.txt}, and \texttt{drop\_withdrawals.txt} were joined in BigQuery. Baseline \texttt{v\_baseline} endpoints were selected strictly from the earliest snapshot $\le$ \texttt{PrimaryCompletionDate} (\texttt{PRE\_COMPLETION\_ARCHIVED}: 8,061, distinguishing 4,266 census RCTs captured $\le 45$ days after submission from 3,781 pre-2017/left-censored earliest snapshots). Studies submitted after completion were classified \texttt{RETROSPECTIVELY\_REGISTERED} (165 RCTs, \texttt{YELLOW}), whereas studies submitted on or before primary completion lacking a pre-completion archived primary-outcome snapshot were classified separately as \texttt{NO\_ARCHIVED\_PRE\_COMPLETION\_BASELINE} (68 RCTs, \texttt{YELLOW}), and papers published prior to \texttt{PrimaryCompletionDate} year (294 census pairs) were classified \texttt{PRE\_COMPLETION\_INTERIM\_OR\_ANCILLARY\_REPORT} (\texttt{YELLOW}). Non-\texttt{CC-BY}/\texttt{CC0} articles retain only bibliographic attribution, upstream SHA-256 digests, and verified $\le 300$-char verbatim quotes.
+
+\subsection{Hungarian Bipartite Co-Primary Matching, Integer SAE Guards \& Static Sharding}
+Co-primary sets are matched via exact $O(n^3)$ Kuhn-Munkres assignment over pre-thresholded cells ($\ge 0.58$ with measurement-overlap floor and $>30\%$ fixed-landmark time veto) under \texttt{verify\_byte\_exact\_quote(min\_len=25)}. Integer SAE accounting confirms summary rows numerically (preserving genuine arms containing ``Total'' or ``Combined''), excludes overlapping multi-period \texttt{eventGroups} (1,356 RCTs) and registry source anomalies (7 RCTs), and issues \texttt{GREEN} \texttt{CONSISTENT\_SAE\_REPORTING} strictly when both registry and publication integers exist and align. Static delivery uses 8,192 epoch-bound shards and a zero-Referer MV3 background compact index (\texttt{/badge\_index.json.br}).
+
+\section{Data Records}
+The compilation dataset (\texttt{modern\_compare\_10000.jsonl.br}, 5.83~MiB Brotli) and locked LLM-reference audit sheet (\texttt{heldout\_250\_adjudication.csv}) span 12,017 publications across 8,294 RCTs.
+
+\begin{table}[h!]
+\centering
+\caption{Top 10 Canonical Biomedical Journals Across 12,017 Audited Publications}
+\begin{tabular}{lrr}
+\toprule
+Canonical Journal Title & Audited Trial Reports & Share \\
+\midrule
+New England Journal of Medicine & 497 & 4.1\% \\
+JAMA Network Open & 302 & 2.5\% \\
+Lancet (London, England) & 230 & 1.9\% \\
+JAMA & 228 & 1.9\% \\
+Journal of Clinical Oncology & 219 & 1.8\% \\
+Clinical Infectious Diseases & 134 & 1.1\% \\
+The Lancet Infectious Diseases & 125 & 1.0\% \\
+The Lancet Oncology & 110 & 0.9\% \\
+Nature Medicine & 110 & 0.9\% \\
+Vaccine & 108 & 0.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Technical Evaluation: Blinded LLM-Reference Agreement ($N=250$) \& Human COMPare Dev Set ($N=49$)}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_compare49_validation.svg}
+\caption{Out-of-Sample Agreement With Blinded gemini-3.8-flash LLM Reference ($N=250$) and Human COMPare Dev Set ($N=49$).}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Out-of-Sample Agreement With Blinded \texttt{gemini-3.8-flash} LLM Reference ($N=250$) and Human-Adjudicated COMPare Dev Benchmark ($N=49$)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Cohort \& Reference & $N$ & TP & FP & TN & FN & Precision (95\% Wilson CI) & Recall (95\% Wilson CI) & Agrmt. \\
+\midrule
+Census vs Blinded LLM Ref All & 250 & 42 & 18 & 153 & 37 & 70.0\% (57.5--80.1\%) & 53.2\% (42.3--63.8\%) & 78.0\% \\
+Census vs LLM Ref Scored & 232 & 42 & 18 & 140 & 32 & 70.0\% (57.5--80.1\%) & 56.8\% (45.4--67.4\%) & 78.4\% \\
+Census vs Blinded LLM Ref JATS & 125 & 23 & 9 & 73 & 20 & 71.9\% (54.6--84.4\%) & 53.5\% (38.9--67.5\%) & 76.8\% \\
+Census vs Blinded LLM Ref PubMed & 125 & 19 & 9 & 80 & 17 & 67.9\% (49.3--82.1\%) & 52.8\% (37.0--68.0\%) & 79.2\% \\
+Human COMPare Dev Tier 1 JATS & 15 & 2 & 1 & 11 & 1 & 66.7\% (20.8--93.9\%) & 66.7\% (20.8--93.9\%) & 86.7\% \\
+Human COMPare Dev Tier 1 All 49 & 49 & 7 & 1 & 37 & 4 & 87.5\% (52.9--97.8\%) & 63.6\% (35.4--84.8\%) & 89.8\% \\
+Human COMPare Dev Tier 2 Reg-Only & 49 & 5 & 4 & 34 & 6 & 55.6\% & 45.5\% & 79.6\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{2017--2026 Census Automated Screening Classifier Output}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_corpus_discrepancy_and_sae_audit.svg}
+\caption{Automated Screening Classifier Output and Validated Integer SAE Findings Across 8,294 Completed RCTs.}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Neutral CONSORT 5-Element Screening Distribution Across the 2017--2026 Census (7,764 Evaluated Post-Completion Primary Reports)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Classification & JATS ($n=5,430$) & PubMed ($n=6,587$) & Census ($N=12,001$) & All ($N=12,017$) \\
+\midrule
+CONSISTENT\_PRE\_REGISTERED & 2,163 & 3,329 & 5,483 (45.7\%) & 5,492 \\
+RETROSPECTIVELY\_REGISTERED & 83 & 74 & 157 (1.3\%) & 157 \\
+NO\_ARCHIVED\_PRE\_COMPLETION\_BASELINE & 31 & 34 & 65 (0.5\%) & 65 \\
+PRE\_COMPLETION\_INTERIM\_OR\_ANCILLARY & 96 & 198 & 294 (2.4\%) & 294 \\
+PRIMARY\_ENDPOINT\_DIFFERS & 855 & 1,102 & 1,954 (16.3\%) & 1,957 \\
+AMENDED\_PRE\_COMPLETION (T2) & 153 & 174 & 327 (2.7\%) & 327 \\
+SECONDARY\_SUBSTUDY\_SCOPE (T3) & 2,047 & 1,676 & 3,721 (31.0\%) & 3,723 \\
+UNLISTED\_SECONDARY\_OUTCOMES & 2 & 0 & 0 (0.0\%) & 2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Limitations, Ethics \& ICMJE Mandatory Declarations}
+\textbf{Limitations:} (1) $N=250$ ($N=232$ scored) metrics measure agreement against a blinded \texttt{gemini-3.8-flash} COMPare-rubric LLM reference within the same vendor family sharing 1,100/3,400-char text formatting rather than multi-rater human chart review, and deterministic matcher floor/veto rules were refined during pre-release verification after initial $N=250$ inspection while keeping the locked $N=250$ sample IDs and reference labels fixed; (2) pre-2017 archive left-censoring applies to 3,781 census RCTs submitted before 2017-01-05 or with $>45$-day archive lag; (3) paywalled Tier-B reports (54.8\%) rely on structured PubMed abstracts and unindexed PDF SAP supplements require 1-click verification; (4) \texttt{reg\_shard} 12-bit buckets hold median 2 RCTs with variable compressed byte lengths, and Cloudflare Pages edge emits transport \texttt{NEL}/\texttt{Report-To} headers.\\
+\textbf{Ethics (45 CFR Section 46.104):} Public, aggregate study-level federal and literature records only; IRB review not required.\\
+\textbf{Funding:} Independent research with zero pharmaceutical, biotechnology, CRO, device, or grant funding (Google Cloud promotional developer credits used for batch compute).\\
+\textbf{Competing Interests:} Jordan R.D. Yettick created TrialGlass\texttrademark{} (\texttt{AGPL-3.0-only} open-source code; \texttt{CC-BY-NC-4.0} compilation dataset; commercial closed-source dual-licensing reserved to sustain maintenance; zero industry ties).\\
+\textbf{AI-Use Disclosure (ICMJE Policy):} Four Vertex AI Batch models were used: \texttt{gemini-3.5-flash-lite} (Stage A + Stage B secondary), \texttt{gemini-4-hydrogen} and \texttt{gemini-4-neon} (Stage B primary + tie-breaking), and \texttt{gemini-3.8-flash} (blinded COMPare-rubric LLM-reference adjudicator for \texttt{heldout\_250\_adjudication.csv}), gated 100\% by deterministic Python \texttt{verify\_byte\_exact\_quote()} (0\% unverified quotes) and deterministic integer arithmetic (0\% LLM math); Claude and Gemini coding assistants aided software verification. The author verified all outputs and takes full responsibility.\\
+\textbf{Data, Code \& Statutory Notice:} Available at \url{https://github.com/yetti-bear/trialglass} and \url{https://trialglass.org} (21 U.S.C. Sections 321(h) and 360j(o)(1)(E) educational and HCP clinical literature reference; 17 U.S.C. Section 105 public-domain federal facts).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

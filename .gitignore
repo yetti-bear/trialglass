@@ -1,0 +1,49 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Wrangler Ephemeral Directories
+node_modules/
+.wrangler/
+
+# Unpacked Raw API Caches & Deterministically Compiled 8,192-Shard Outputs
+# (Hydrated & compiled in seconds from tracked `trialglass/data_corpus/seed_chunks/` & `seed_deltas/`)
+data/raw/
+trialglass/data/raw/
+trialglass/public_shards/
+trialglass/pages_dist/
+
+# Keep packaged v2.0.0 Chrome + Firefox Manifest V3 release .zip tracked
+*.zip
+!trialglass/extension/*.zip
+
+# Playwright & Test Artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# OS, Editor & Local Review Metadata
+.claude/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp

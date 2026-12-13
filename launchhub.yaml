@@ -1,0 +1,58 @@
+app_id: trialglass
+display_name: "TrialGlass™"
+short_description: "Privately audit clinical trials against U.S. federal safety records."
+stack: web_pwa
+app_root: trialglass
+mission_type: humanitarian
+repository: yetti-bear/trialglass
+privacy_policy_url: "https://trialglass.org/privacy"
+support_url: "https://github.com/yetti-bear/trialglass/issues"
+
+stores:
+  browser_extensions:
+    enabled: true
+    manifest_path: "trialglass/extension/manifest.json"
+    zip_path: "trialglass/extension/trialglass-mv3-v2.0.0.zip"
+    cws_enabled: true
+    amo_enabled: true
+    canonical_host_permission: "https://trialglass.org/*"
+  cloudflare_pages:
+    enabled: true
+    project_name: "trialglass"
+    custom_domain: "https://trialglass.org"
+    dist_dir: "trialglass/pages_dist"
+
+academic:
+  enabled: true
+  zenodo_software_doi: null
+  zenodo_dataset_doi: null
+  embargo_mode: two_wave_embargo_safe
+
+ip:
+  trademark:
+    mark_text: "TrialGlass™"
+    mark_upper: "TRIALGLASS™"
+    symbol_policy: common_law_tm
+    nice_classes: [9, 42]
+    first_use_anywhere_date: "2026-12-10"
+    first_use_commerce_date: "2026-12-10"
+    filing_basis: 1a_in_use
+    sms_ascii_exception: false
+    custom_check_script: scripts/check_trademark.py
+    uspto_serial_number: null
+  patent_guard:
+    enabled: true
+    pre_public_release_block: true
+    default_humanitarian_mode: defensive_pub
+    filing_status: unfiled
+    ppa_filing_date: null
+    uspto_application_number: null
+    defensive_pub_doi: null
+    prior_art_queries:
+      - 'WebAssembly'
+      - '"Content Security Policy"'
+      - '"clinical trial" AND protocol'
+    spec_docs:
+      - trialglass/MISSION_SPEC.md
+      - trialglass/manuscript/MANUSCRIPT.md
+      - README.md

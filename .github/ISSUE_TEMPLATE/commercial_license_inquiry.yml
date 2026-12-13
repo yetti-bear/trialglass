@@ -1,0 +1,35 @@
+name: Commercial Dual-License / Enterprise Dataset Inquiry
+description: Request a closed-source software exception (AGPL-3.0 dual-license) or commercial dataset/AI license (CC-BY-NC-4.0 exception) from Jordan R.D. Yettick.
+title: "[Commercial License Inquiry]: "
+labels: ["licensing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `TrialGlass™` is **`$0` forever** for patients, clinicians, academic peer reviewers, universities, non-profits, and journalists.
+        For confidential commercial inquiries, you may email **`jordan@yettibear.com`** directly instead of submitting a public GitHub Issue.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization / Company Name
+      placeholder: "Example Health Systems Inc."
+    validations:
+      required: true
+  - type: dropdown
+    id: license_surface
+    attributes:
+      label: Requested License Surface
+      options:
+        - Closed-Source Software Integration (AGPL-3.0-only Commercial Exception)
+        - Commercial Dataset / AI / Pharma-Intelligence Use (CC-BY-NC-4.0 Commercial Exception)
+        - Full Enterprise Bundle (Software + Dataset + Weekly Delta Feed)
+        - Academic Medical Center / Non-Profit Hospital EHR Waiver Inquiry
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Intended Deployment & Approximate Scale
+      description: Briefly describe how you plan to integrate TrialGlass software or the 10,150-RCT dataset.
+    validations:
+      required: true

@@ -1,0 +1,2511 @@
+{
+  "crypto_seed": "TRIALGLASS_V2_HELDOUT_250_STRATIFIED_SEED_20261213",
+  "total_n": 250,
+  "fulltext_pmc_jats_n": 125,
+  "pubmed_structured_abstract_n": 125,
+  "zero_compare49_dev_overlap_verified": true,
+  "sample_ids_sha256": "33dc6b041e3dd651141df3e3eca49b1b9a448072ac7dc3c0cdc3da2f0cfafa29",
+  "items": [
+    {
+      "nct_id": "NCT03100747",
+      "pmid": "39226693",
+      "pmcid": "PMC11398687",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival protocol prespecified the primary outcome as the presence of post-operative trichiasis at 12 months, whereas the published report evaluated cumulative incidence of post-operative trichiasis across the 6-week or 12-18-month visits.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04722042",
+      "pmid": "36800505",
+      "pmcid": "PMC10166189",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered protocol specified two primary outcomes evaluated up to 12 months post-activation: monaural perception over time and binaural hearing abilities over time. The published report omitted the binaural hearing abilities primary endpoint entirely and ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03326245",
+      "pmid": "37938560",
+      "pmcid": "PMC10632365",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The protocol prespecified four distinct primary outcomes (DVR, percent BOLD signal change, percent DVR change, and temporal correlation between BOLD and DVR). The published report designates only the relationship between brain activity and dopamine dynamics as",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02315664",
+      "pmid": "29712630",
+      "pmcid": "PMC5952118",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registry listed two co-primary outcomes (time spent in MVPA and time spent in sedentary behaviors), but the published report demoted time spent on sedentary activities to a secondary outcome, specifying only MVPA as the primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03088813",
+      "pmid": "38648575",
+      "pmcid": "PMC11210946",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival baseline protocol and the published trial report both specify overall survival (OS) as the sole primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02421224",
+      "pmid": "33055176",
+      "pmcid": "PMC7555070",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry protocol (7-day point prevalence of smoking abstinence biochemically verified at 12 months) matches the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01771731",
+      "pmid": "32678452",
+      "pmcid": "PMC7368173",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival registry primary outcome of pain level during the two 5-day inpatient study periods is concordant with the primary pain rating outcome reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03412916",
+      "pmid": "32348281",
+      "pmcid": "PMC7308894",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The registry specified a single primary outcome (CSQ-8 client satisfaction). The published report upgraded multiple prespecified secondary and non-primary feasibility metrics (such as recruitment, treatment credibility [CEQ], adherence, and wear-time benchmark",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03870997",
+      "pmid": "34535755",
+      "pmcid": "PMC8448887",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (difference in self-reported influenza vaccination rates at 6 months) matches the primary outcome reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04560075",
+      "pmid": "34647893",
+      "pmcid": "PMC8554670",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival baseline protocol prespecified three primary outcomes: engagement via SMS response rate, usability/satisfaction via PSSUQ, and satisfaction via the Client Satisfaction Questionnaire (CSQ). The published report reports engagement and PSSUQ, but omi",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04155073",
+      "pmid": "36040766",
+      "pmcid": "PMC9472044",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The published trial report designated multiple additional measures as primary outcomes (including e-visit feasibility and acceptability, COPD screening outcomes, and smoking abstinence) beyond the two pre-specified primary outcomes (cessation treatment utiliza",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04070703",
+      "pmid": "35078407",
+      "pmcid": "PMC8787180",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered primary outcomes (MoCA and dual-task gait at 24 weeks) were demoted to secondary outcomes in the publication, while feasibility, acceptability, and safety metrics were newly introduced as primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05304715",
+      "pmid": "41483804",
+      "pmcid": "PMC12866142",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The archival registry specified three co-primary endpoints (progression to organ dysfunction, CDI relapse, and death by day 40), which the published report evaluated as a composite endpoint encompassing these identical components over the same 40-day timeframe",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03981822",
+      "pmid": "34515985",
+      "pmcid": "PMC8436872",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (proportion of subjects exhibiting complete clearance of all treatable warts at Day 84 / End of Treatment) matches the primary efficacy endpoint reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02855125",
+      "pmid": "32246224",
+      "pmcid": "PMC7497678",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Progression-free survival was prespecified as the sole primary outcome and consistently evaluated and reported as the primary endpoint in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03112993",
+      "pmid": "34981693",
+      "pmcid": "PMC8771225",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (time to neuromuscular recovery defined as TOF ratio >= 0.9 measured by TOF-Watch) is concordant with the primary outcome defined and analyzed in the published paper.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03597256",
+      "pmid": "38315229",
+      "pmcid": "PMC10980616",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry (responder rate defined as ≥1-point improvement from baseline on the Galderma Chin Retrusion Scale assessed by blinded evaluator at 6 months) matches the primary endpoint reported in the published tr",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04746794",
+      "pmid": "40053353",
+      "pmcid": "PMC11889468",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The trial reported both prespecified primary outcomes (risk assessment screening rate and genetic testing completion rate), but the assessment timeframe was shortened from the prespecified 1.5 years in the baseline registry to a 12-month window in the publishe",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05965739",
+      "pmid": "41212544",
+      "pmcid": "PMC12603944",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the pre-completion registry and the published trial report is change from baseline to end of intervention (10 weeks / Day 70) on the Everyday Cognition Scale 2 (ECog2).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03187301",
+      "pmid": "35899977",
+      "pmcid": "PMC9541463",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the archival baseline protocol and the published trial report is time-matched, placebo-adjusted, Fridericia-corrected change from baseline in QTc interval (ΔΔQTcF), demonstrating complete concordance.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05081128",
+      "pmid": "40960253",
+      "pmcid": "PMC12682072",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (change in gait velocity from baseline to 3 months) reported in the publication perfectly matches the prespecified primary outcome in the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04359797",
+      "pmid": "35435937",
+      "pmcid": "PMC9016608",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the archival registry (modified WHO Ordinal Scale on day 5 post-randomization) matches the primary outcome reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03654807",
+      "pmid": "42814673",
+      "pmcid": "PMC13626343",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The registry protocol specified change in frailty on the continuous SHARE-FI scale, whereas the publication altered the metric to a dichotomized responder analysis (binary indicator of improvement by at least one frailty category).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03428932",
+      "pmid": "36042217",
+      "pmcid": "PMC9427757",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcomes reported in the publication (metrics of gray matter volume/morphometry, white matter volume, and fractional anisotropy at 6 months) concordantly reflect the pre-specified protocol endpoints.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02544763",
+      "pmid": "33346789",
+      "pmcid": "PMC7754080",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline protocol (change in seizure frequency over the 16-week treatment period compared to baseline) matches the primary endpoint evaluated and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03473925",
+      "pmid": "38324085",
+      "pmcid": "PMC11076327",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The registry baseline strictly prespecified objective response rate (ORR) and dose-limiting toxicities (DLTs) during Cycle 1 as the primary outcomes. The published report silently upgraded broader safety outcomes (general adverse events and treatment discontin",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04364737",
+      "pmid": "34901997",
+      "pmcid": "PMC8669605",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry (WHO ordinal scale for clinical improvement at day 14 post-randomization) matches the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01920152",
+      "pmid": "33786329",
+      "pmcid": "PMC7934058",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered primary outcome (percentage of patients with 50% decrease in WOMAC pain subscale) was demoted to a secondary endpoint in the published report, while survivorship (conversion to total hip arthroplasty or hip resurfacing) was introduced as the pri",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05778526",
+      "pmid": "39467288",
+      "pmcid": "PMC11555456",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The sole pre-specified primary outcome in the registry was acceptability and compliance (participant attendance across 3 weeks). In the published report, this was demoted or omitted as a primary outcome, and efficacy outcomes (social skills assessments by clin",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03198728",
+      "pmid": "38606384",
+      "pmcid": "PMC11008350",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The published trial report introduced change from baseline in 24-h mean systolic blood pressure by ABPM at 120 days as a co-primary endpoint, which was not prespecified in the archival baseline protocol (where only the 90-day testosterone Cavg responder percen",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04830514",
+      "pmid": "39736329",
+      "pmcid": "PMC12121411",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of 24-hour whole-body protein turnover assessed by isotope tracer is concordant with the published primary endpoint of 24-hour whole-body net protein balance/kinetics assessed by oral stable isotope tracer.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04338685",
+      "pmid": "41802810",
+      "pmcid": "PMC12983939",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary safety outcomes of dose-limiting toxicities and adverse events were both evaluated and reported in the published trial paper.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04098406",
+      "pmid": "37396808",
+      "pmcid": "PMC10314176",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival baseline protocol pre-specified the primary outcome as mean change (absolute change) from baseline in the MUNIX(4) score at 36 weeks, whereas the published report evaluated mean percent change in summated MUNIX score as the primary outcome and dem",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03675360",
+      "pmid": "36287562",
+      "pmcid": "PMC9606840",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the baseline protocol (change in hemoglobin A1c from baseline to 6 months) matches the primary outcome reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03244033",
+      "pmid": "36279133",
+      "pmcid": "PMC9593230",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in the published report (proportion of contextual red flags noted at index visit that resolved 6 months later) is clinically concordant with the pre-completion registry protocol definition (resolution of contextual red flags at 6-9 months f",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03087773",
+      "pmid": "36036746",
+      "pmcid": "PMC9622301",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the archival pre-completion registry (change in NT-proBNP levels over 26 weeks) is fully concordant with the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03373916",
+      "pmid": "40434775",
+      "pmcid": "PMC12120652",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The baseline registry prespecified three primary outcomes at 6 months: suicide attempts via C-SSRS, change in suicidal ideation via BSS, and suicide attempts via medical records. The trial report only designates suicide attempts (measured by C-SSRS) as the pri",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02340663",
+      "pmid": "32779386",
+      "pmcid": "PMC7745066",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival primary outcome of compliance measured as the total number of nights of splint wear over 4 months was reported as the primary outcome in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03910244",
+      "pmid": "39292928",
+      "pmcid": "PMC11412318",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (change in Epistaxis Severity Score from baseline to 24 weeks) reported in the published trial matches the pre-completion registered primary outcome precisely.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02501265",
+      "pmid": "37682573",
+      "pmcid": "PMC10492187",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (biochemically confirmed continuous 30-day smoking abstinence at 12 weeks post-target quit day) matches the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02236273",
+      "pmid": "34958306",
+      "pmcid": "PMC8749571",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival protocol defined primary HPV vaccine series completion specifically as receipt of 3 doses within 12 months, whereas the published trial modified the measurement definition to receipt of 2 or 3 doses (to account for the 2016 CDC guideline change).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05643196",
+      "pmid": "42908713",
+      "pmcid": "PMC13683035",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion archival registry protocol specified change in Globus Pallidus interna (GPi) functional connectivity measured via fMRI as the primary outcome for both active and sham visits. In the published trial report, this fMRI primary outcome is entire",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02963922",
+      "pmid": "32139381",
+      "pmcid": "PMC7171937",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The coprimary outcomes specified in the pre-completion registry (change in body weight and proportion of subjects losing at least 5% of baseline body weight at week 56) match the coprimary endpoints reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04207840",
+      "pmid": "39207239",
+      "pmcid": "PMC12061005",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The trial is classified as POST_COMPLETION_ARCHIVE_ONLY; because no pre-completion archival baseline existed, no prospective primary outcome discrepancy could be established under the rubric.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03587207",
+      "pmid": "34787449",
+      "pmcid": "PMC8597725",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report evaluates and reports the pre-specified primary immunogenicity endpoints (hSBA GMTs against individual and pooled serogroup B and ACWY strains, and percentages of participants with titers above the LLOQ at 1 month post-vaccination) c",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01842360",
+      "pmid": "42492956",
+      "pmcid": "PMC13852694",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome of decrease/number of COPD exacerbations over 18 months matches the primary outcome analyzed and reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03345004",
+      "pmid": "34021020",
+      "pmcid": "PMC8323180",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (change in stimulated serum C-peptide AUC during a 2-hour MMTT from baseline to 15 months) is identical between the pre-completion registry baseline and the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02633358",
+      "pmid": "39312301",
+      "pmcid": "PMC11419506",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival registry protocol prespecified inflammatory and anti-inflammatory markers (TNF-alpha, IL-1 beta, IL-6, IL-10) as the sole primary outcome, whereas the published report declared 90-day mortality and neurologic outcomes as the primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02741570",
+      "pmid": "36473143",
+      "pmcid": "PMC10115555",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "Progression-Free Survival (PFS) was prespecified as a co-primary endpoint in the pre-completion baseline registry protocol alongside Overall Survival, but was demoted to a secondary endpoint in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04571385",
+      "pmid": "38092897",
+      "pmcid": "PMC10803288",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in the publication (cardioversion from AF to sinus rhythm within 90 minutes) is clinically equivalent to the prespecified baseline primary outcome (proportion of participants converted from AF without recurrence within 1 minute, assessed wi",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03361956",
+      "pmid": "36697207",
+      "pmcid": "PMC10313999",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the archival baseline protocol (change from baseline in HBsAg levels at Week 24) is fully concordant with the primary endpoint specified and evaluated in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03172494",
+      "pmid": "35762390",
+      "pmcid": "PMC9366571",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (change in HbA1c from week 0 to week 26) matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04947150",
+      "pmid": "37950612",
+      "pmcid": "PMC10640808",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published report evaluates change in dietary intake across cancer prevention guideline categories from baseline to post-treatment (20 weeks), concordant with the pre-specified primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03930849",
+      "pmid": "38064267",
+      "pmcid": "PMC10746966",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion archival protocol specified two primary outcomes: Proportion of Days Covered (pharmacy fill-based) at 12 weeks and change in Medication Adherence Rating Scale (MARS) at 6 and 12 weeks. The published trial report designated only the MARS scor",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02740972",
+      "pmid": "32453377",
+      "pmcid": "PMC7251505",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The baseline protocol prespecified three primary outcomes: incidence of adverse events, dystrophin protein measured by mass spectrometry, and plasma drug concentration (pharmacokinetics). In the published report, pharmacokinetic outcomes were omitted from pres",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03703882",
+      "pmid": "34120912",
+      "pmcid": "PMC8543277",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival primary outcome (change from baseline in North Star Ambulatory Assessment at 52 weeks) is fully concordant with the primary efficacy endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02795676",
+      "pmid": "37940383",
+      "pmcid": "PMC11137442",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the archival protocol and the published report is the annualized eGFR slope over 2 years.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03387735",
+      "pmid": "39642938",
+      "pmcid": "PMC11662192",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion baseline protocol prespecified healthcare use and health outcomes (PROMIS Global Health) through 18 months as primary outcomes. In the published paper, healthcare use was omitted as a primary outcome, follow-up was truncated to 12 months, an",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02625610",
+      "pmid": "33197226",
+      "pmcid": "PMC8078426",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "Progression-free survival (PFS) was prespecified as a co-primary outcome alongside overall survival (OS) in the archival baseline registry protocol, but was demoted/omitted as a primary endpoint in the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03610516",
+      "pmid": "40813108",
+      "pmcid": "PMC12352177",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The trial report assesses the prespecified primary outcomes (proteinuria assessed via UPCR change from baseline at end of the 24-week treatment period and safety/adverse events up to 49 weeks) in concordance with the archival protocol baseline.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03757819",
+      "pmid": "31849628",
+      "pmcid": "PMC6893177",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (distance walked during the 6-minute walk test across study sessions) matches the primary outcome reported and analyzed in the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04525079",
+      "pmid": "34551869",
+      "pmcid": "PMC8380488",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The trial registration timing class is POST_COMPLETION_ARCHIVE_ONLY, indicating no pre-completion registry baseline existed against which to evaluate prospective primary outcome discrepancies.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02413996",
+      "pmid": "32049833",
+      "pmcid": "PMC7035049",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry (pain assessed on a visual analogue scale over 0-10 days) corresponds directly to the primary outcome reported in the published trial (VAS pain score change up to discharge at approximately 10 days).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03844412",
+      "pmid": "42857927",
+      "pmcid": "PMC13656646",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The baseline protocol prespecified three co-primary outcomes (tampon test pain score, SF-MPQ, and SF-12), but the published trial report omitted SF-12 and dropped SF-MPQ from primary outcome status (citing missing data), analyzing only the tampon test as prima",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04716010",
+      "pmid": "37721952",
+      "pmcid": "PMC10545115",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both prespecified co-primary outcomes (count and percentage of red meat-containing products purchased during the shopping task) are fully reported as the co-primary outcomes in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05753670",
+      "pmid": "40220053",
+      "pmcid": "PMC12182465",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome of postoperative urinary retention (POUR) assessed in the immediate postoperative period is concordantly defined and reported across the registry baseline and published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02969044",
+      "pmid": "32419304",
+      "pmcid": "PMC7589242",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (change from baseline in SDAI at week 8) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04583891",
+      "pmid": "42475097",
+      "pmcid": "PMC13386768",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion baseline protocol prespecified depression symptoms measured via the Patient Health Questionnaire-9 (PHQ-9; score 0-27), whereas the published trial report evaluated primary depression symptoms using the Patient Health Questionnaire-8 (PHQ-8;",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01106833",
+      "pmid": "29954931",
+      "pmcid": "PMC6278959",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered and published primary endpoints are concordant: phase II evaluated 6-month complete/partial response and phase III evaluated 24-month (2-year) complete response.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04621448",
+      "pmid": "38698931",
+      "pmcid": "PMC11064212",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both pre-specified primary outcomes (QOL-AD for people with cognitive impairment and SF-12 for care partners at 12 weeks) were reported as primary outcomes in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04517396",
+      "pmid": "35982675",
+      "pmcid": "PMC9387540",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (hierarchical global rank score across death, ventilation/ECMO, oxygenation, and subsequent events) matches the primary endpoint analyzed and reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00946647",
+      "pmid": "28546581",
+      "pmcid": "PMC5729337",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcomes for both Phase 1b (DLT evaluation to establish MTD/RP2D) and Phase 2b (composite complete response consisting of CR, CRi, and bone marrow CR) were reported concordantly in the published paper.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04218695",
+      "pmid": "38180983",
+      "pmcid": "PMC10781126",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival baseline registry specified only incident bacterial infection as the primary outcome. In the published paper, 'feasibility of the study design' was newly introduced as an overall primary outcome alongside the primary subject-level outcome of incid",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03816761",
+      "pmid": "34146238",
+      "pmcid": "PMC8266971",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (percentage of time in low interstitial/sensor glucose <54 mg/dL [3.0 mmol/L] over the 7-day treatment periods) is concordantly defined and reported across the baseline protocol and published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04180462",
+      "pmid": "41746648",
+      "pmcid": "PMC12947024",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both prespecified primary outcomes (HPV vaccine initiation and completion by age 13 assessed at 24 months) are reported concordantly between the registry protocol and the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02783898",
+      "pmid": "31193636",
+      "pmcid": "PMC6537555",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome pre-specified in the registry protocol (symptomatic rhythm detection rate at 90 days) is fully concordant with the primary endpoint analyzed and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01461928",
+      "pmid": "34134469",
+      "pmcid": "PMC8804572",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline registry (progression-free survival in the Maintenance II phase from randomization) was reported consistently in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03444298",
+      "pmid": "37876758",
+      "pmcid": "PMC10590746",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion archival registry specified the primary outcome assessment timeframe as baseline and 4 hours post-exposure, whereas the published report evaluated sputum % neutrophils (%PMNs) at 6 and 24 hours post-exposure.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04681066",
+      "pmid": "41938843",
+      "pmcid": "PMC13043320",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry baseline (time to solid food tolerance) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04366349",
+      "pmid": "36846967",
+      "pmcid": "PMC9969340",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The published trial report designated terminal half-life (t1/2) among its primary PK endpoints, whereas the pre-completion registry protocol pre-specified only AEs/SAEs, AUC, Cmax, and Tmax as primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05203146",
+      "pmid": "35330427",
+      "pmcid": "PMC8948631",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The trial was retrospectively registered, meaning no pre-completion archival baseline existed against which to evaluate prospective primary outcome discrepancies.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04542499",
+      "pmid": "41860544",
+      "pmcid": "PMC13005180",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (change from baseline in total on-time without troublesome dyskinesia based on the 2-day average Hauser diary over up to 27 weeks) matches the primary endpoint analyzed and reported in the published trial report",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04524598",
+      "pmid": "37323125",
+      "pmcid": "PMC10262850",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol pre-specified change in depressive symptoms (PHQ-8 at 5 weeks) as the sole primary outcome. In the published report, the study was redesigned/reported as a feasibility trial where feasibility metrics (recruitment, enrollment, and retentio",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05248997",
+      "pmid": "41779821",
+      "pmcid": "PMC12959675",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion archival registry (mean change from baseline in facial pain/pressure/fullness NRS score at 2 hours post-dose) is fully concordant with the primary outcome evaluated and reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02729051",
+      "pmid": "29370819",
+      "pmcid": "PMC5785849",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion protocol (change from baseline in trough FEV1 at Week 24) is identical in measure, metric, and time-frame to the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03583541",
+      "pmid": "41211615",
+      "pmcid": "PMC12598496",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival protocol pre-specified a single primary outcome (STI incidence at baseline, 12, and 24 months), whereas the published trial report upgraded and added incident HIV acquisitions and unprotected sexual acts as primary outcomes, alongside altering STI",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03150875",
+      "pmid": "36336841",
+      "pmcid": "PMC9759762",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry baseline (overall survival, defined as time from randomization to death from any cause) matches the primary endpoint analyzed and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02737501",
+      "pmid": "32780660",
+      "pmcid": "PMC7605398",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the archival baseline protocol (blinded independent review committee-assessed progression-free survival) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01832259",
+      "pmid": "30575560",
+      "pmcid": "PMC6292560",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The reported primary endpoint (decrease in VEGFR1+ MDSC clustering in benign lymph nodes) represents the operational assay and specific definition of the prespecified primary outcome (decrease in pre-metastatic niche formation in benign lymph nodes).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02747043",
+      "pmid": "33044684",
+      "pmcid": "PMC7568694",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival baseline protocol and the published trial report both specify the risk difference of objective/overall response rate by Week 28 as the primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04565951",
+      "pmid": "36159001",
+      "pmcid": "PMC9489752",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcomes (recruitment numbers and proportion of eligible enrolled, along with survey completion/retention rates through follow-up) are concordantly evaluated and reported as the primary feasibility endpoints in the published pilot trial ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04585919",
+      "pmid": "38332440",
+      "pmcid": "PMC11116362",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial evaluated colorectal cancer (CRC/FIT) screening and social determinants of health (SDOH) screening rates as primary outcomes, which concordantly align with the pre-specified registry primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04331899",
+      "pmid": "33785743",
+      "pmcid": "PMC8009873",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in the publication (time to first of two consecutive negative oropharyngeal tests for SARS-CoV-2 by RT-PCR) is concordant with the pre-specified protocol definition of duration of viral shedding assessed by consecutive negative tests.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01259856",
+      "pmid": "35007321",
+      "pmcid": "PMC9101248",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion registered primary outcome specified hematologic response rates assessed at 4 years, whereas the published report changed the primary endpoint timeframe to complete response rate at 12 months.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04614454",
+      "pmid": "39651334",
+      "pmcid": "PMC11622348",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival baseline protocol specified the primary outcome measure as the Wong-Baker Pain scale at 4 weeks, whereas the published report switched the primary outcome instrument and metric to the Numeric Rating Scale (NRS) current pain score change from basel",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04572750",
+      "pmid": "41533380",
+      "pmcid": "PMC12805446",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report specifies and reports both preregistered primary outcomes (complete benzodiazepine cessation and at least 25% dose reduction at 6 months) concordantly with the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02925923",
+      "pmid": "31766977",
+      "pmcid": "PMC6912971",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival protocol prespecified the primary outcome as continuous change in percentage of inhibition of platelet aggregation (%IPA) at 2 hours analyzed for non-inferiority, whereas the published paper designated high on-treatment platelet reactivity (HPR, d",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03576274",
+      "pmid": "41034793",
+      "pmcid": "PMC12490062",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol prespecified fatigue (measured via FACT-F at baseline and 6 weeks) as the primary outcome. In the published article, the primary outcome was switched to program feasibility (recruitment and adherence over 12 weeks), demoting fatigue to a ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03802617",
+      "pmid": "35511180",
+      "pmcid": "PMC9073569",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (change from baseline in average NRS score of itch at week 8) is concordant with the primary endpoint defined and reported in the published article (change from baseline in weekly mean NRS score at week 8).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03289416",
+      "pmid": "32118081",
+      "pmcid": "PMC7029538",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The registered primary outcome specified WOMAC evaluation through 24 months (Screen, 1, 3, 6, 9, 12, 18, and 24 months), but the published trial truncated follow-up and primary outcome assessment to 12 months, omitting the prespecified 18- and 24-month time po",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04493281",
+      "pmid": "33955162",
+      "pmcid": "PMC8518908",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The study was retrospectively registered after completion; thus, under the rubric, no pre-completion baseline protocol exists to assess for prospective outcome discrepancies.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03801174",
+      "pmid": "39033273",
+      "pmcid": "PMC11265014",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion protocol (body weight at 24 months) is fully concordant with the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04359654",
+      "pmid": "39009040",
+      "pmcid": "PMC11251720",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (change in inflammation via C-reactive protein at 7 days) matches the published primary outcome (CRP concentration over time up to 7 days).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03377634",
+      "pmid": "33817686",
+      "pmcid": "PMC8018691",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival baseline protocol specified three primary outcomes at 12 weeks: PROMIS Pain Intensity Scale, PROMIS Pain Interference Scale, and the Short Physical Performance Battery. In the published report, PROMIS Pain Interference was omitted from the primary",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02321111",
+      "pmid": "36066991",
+      "pmcid": "PMC9621129",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol prespecified both muscle insulin action and hepatic insulin sensitivity (endogenous glucose production suppression) as primary outcomes; however, hepatic insulin sensitivity was omitted from the primary results of the published report, wh",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04396756",
+      "pmid": "38843105",
+      "pmcid": "PMC11351797",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published report evaluates safety and tolerability via incidence of adverse events (TEAEs) across the treatment timeframe, which matches the prespecified primary safety outcome of assessing adverse events and laboratory abnormalities.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02522494",
+      "pmid": "37213724",
+      "pmcid": "PMC10194152",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registry protocol prespecified four co-primary outcomes (HbA1c, communication self-efficacy, medication adherence [MPR], and patient-centered care and communication), whereas the published report designated only HbA1c as the primary outcome and demoted or ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03285243",
+      "pmid": "34496743",
+      "pmcid": "PMC8424999",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion registry specified the primary outcome metric as the percent reduction in continuous PAED scores at 30 minutes, whereas the published report evaluated the binary incidence of emergence delirium as its primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04481191",
+      "pmid": "38509699",
+      "pmcid": "PMC10962606",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (percentage of participants achieving neutralizing antibody seroconversion to poliovirus types 1, 2, and 3 at 1 month post dose 3 of IPV) matches the primary endpoint analyzed and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02705365",
+      "pmid": "29464877",
+      "pmcid": "PMC5852345",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published article (proportion of patients who had any chest CT during the 1-year study period) is concordant with the pre-specified primary outcome in the archival protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT06144424",
+      "pmid": "42629547",
+      "pmcid": "PMC13650203",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The archival baseline protocol specified safety and tolerability of EP262 (assessed via adverse events) as the primary outcome, which matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02615171",
+      "pmid": "33792547",
+      "pmcid": "PMC8050748",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-specified primary outcomes in the archival registry were established for a 6-month follow-up, but the published study evaluated and reported all primary feasibility and acceptability endpoints over a 12-week intervention timeframe.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02532855",
+      "pmid": "30019498",
+      "pmcid": "PMC6283039",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion registry specified three primary outcomes (HbA1c change at Week 24, number of participants experiencing at least one adverse event, and number discontinuing study drug due to adverse events). The published report designates only HbA1c reduct",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05475483",
+      "pmid": "42857615",
+      "pmcid": "PMC13651478",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the archival protocol and the published trial report is the change in Total Maximal Chorea (TMC) score from baseline to the end of the maintenance dose period (week 10).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04672460",
+      "pmid": "41379622",
+      "pmcid": "PMC12823315",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both prespecified primary pharmacokinetic outcomes (AUC24 and Cmax) registered in the baseline protocol were fully assessed and reported as primary bioequivalence endpoints in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03670953",
+      "pmid": "37578800",
+      "pmcid": "PMC10425876",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified primary outcome (change from baseline in good on-time in hours per day at 13 weeks / end of double-blind therapy) matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01553201",
+      "pmid": "41551998",
+      "pmcid": "PMC12809740",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published primary outcome (binary patient report of benefit or no benefit at 1 month) is concordant with the pre-specified registry primary outcome (binary measurement of pain improvement/no improvement).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04016779",
+      "pmid": "35896943",
+      "pmcid": "PMC9328182",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline protocol (change from baseline to week 6/end of study in AISRS total score) matches the primary efficacy endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02085356",
+      "pmid": "31166984",
+      "pmcid": "PMC6550447",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registry protocol prespecified dried blood spot analysis of medication adherence (mother and infant) and infant HIV seroconversions as co-primary outcomes. The published trial report omits the medication adherence primary outcome, focusing exclusively on i",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04876274",
+      "pmid": "35319478",
+      "pmcid": "PMC8987969",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The study was retrospectively registered, meaning no pre-completion baseline protocol existed to establish a prospective primary outcome comparison under the COMPare rubric.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03627416",
+      "pmid": "31214256",
+      "pmcid": "PMC6535885",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both the registry protocol and the published paper designate the change in the 10-meter walk test (10MWT) after rTMS as the primary outcome measure.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02338999",
+      "pmid": "35914929",
+      "pmcid": "PMC9606512",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of vascular function and inflammation evaluated across the cross-over phases (months 3, 5, and 8) is concordant with the primary endpoints reported in the published trial (endothelial function and arterial inflammation).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03521141",
+      "pmid": "38491559",
+      "pmcid": "PMC10941447",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The archival baseline protocol specified intervention feasibility (ability to recruit, engage, and retain participants through 6 months) as the primary outcome, which matches the primary feasibility outcomes (enrollment, engagement, and retention at 6 months) ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01960257",
+      "pmid": "31584944",
+      "pmcid": "PMC6777756",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both prespecified primary outcomes—positive detection accuracy (PDA) in the initial phase and the percentage/proportion of confirmed/witnessed doses in the randomized phase comparing WOT/DHFS against DOT/SOC—are reported concordantly.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05783336",
+      "pmid": "40267104",
+      "pmcid": "PMC12017541",
+      "text_tier": "FULLTEXT_PMC_JATS_XML",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The trial report fully evaluates and reports all three pre-specified primary outcomes (physical, sexual, and severe intimate partner violence) at the designated 5-6 month timeframe for both men and women.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02155725",
+      "pmid": "33713384",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline protocol (composite of at least 4 g/dL Hb decrease and/or transfusion of at least 2 units of packed RBCs within 48 hours post-IMP) matches the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04211389",
+      "pmid": "36125472",
+      "pmcid": "PMC9490499",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline registry (IGA score of clear or almost clear plus >=2-grade improvement from baseline at Week 8) is identically defined and reported as the primary efficacy endpoint in the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04701814",
+      "pmid": "20108851",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion archival registry specified primary outcome assessment at a 3-week timeframe, whereas the published study evaluated acute/immediate effects assessed immediately after the intervention. Additionally, new outcome measures (Constant Shoulder Sc",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03246958",
+      "pmid": "39446365",
+      "pmcid": "PMC11581533",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified primary outcome of Radiographic Response Rate (PR+CR per RECIST v1.1) matches the published primary endpoint of objective response rate (ORR) assessed by RECIST v1.1 in the primary RAIR DTC cohort.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03040999",
+      "pmid": "38561010",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry baseline (event-free survival) matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01686750",
+      "pmid": "30952565",
+      "pmcid": "PMC6524776",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the pre-completion registry and the published trial report is self-reported HIV testing in the prior 12 months assessed at the post-intervention evaluation survey.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05094154",
+      "pmid": "37837651",
+      "pmcid": "PMC10576861",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry protocol (ordinal acute kidney injury score including KDIGO stages, RRT, and death through day 14) matches the primary outcome reported in the published trial report (highest stage of acute kidney in",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04074161",
+      "pmid": "35015037",
+      "pmcid": "PMC8753508",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of percent change in body weight from baseline to week 68 is fully concordant with the primary endpoint reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01694186",
+      "pmid": "32624244",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion archival protocol defined the primary outcome as uveitis recurrence in the study eye at one year, whereas the published report evaluated the primary recurrence outcome over a 36-month (3-year) timeframe.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03652675",
+      "pmid": "37947429",
+      "pmcid": "PMC10941824",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified archival primary outcome of mean drinks per drinking day assessed using Timeline Followback across follow-up to 90 days was reported concordantly in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02239120",
+      "pmid": "31091372",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the registry (time to first recurrent stroke) matches the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02781610",
+      "pmid": "34469706",
+      "pmcid": "PMC8786075",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome measures and time points (change in FEV1 % predicted from baseline to 2 weeks after completion of IV antibiotics in both early robust responders and non-early robust responders) match between the protocol baseline and the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04593940",
+      "pmid": "36203544",
+      "pmcid": "PMC9536071",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the registry protocol (time to recovery by Day 29, over days 1-29) and the published report (time-to-recovery by day 28) represents the identical clinical endpoint and 28-day post-baseline follow-up period.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03450083",
+      "pmid": "33595845",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival baseline protocol specified measuring the reduction in endoscopic nasal polyp score at 24 weeks (6 months), whereas the published study evaluated and reported the primary outcome at treatment week 20.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03756129",
+      "pmid": "40767837",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the pre-completion registry protocol and the published trial report is the change from baseline in MADRS total score at 24 hours.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03875950",
+      "pmid": "38857513",
+      "pmcid": "PMC11288181",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the registry and the published trial report is the quality of PrEP counseling/care assessed via unannounced standardized patient visits across guideline adherence and communication skills domains.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02656693",
+      "pmid": "33141209",
+      "pmcid": "PMC7610192",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified primary outcome of change in body weight at 12 months is fully concordant with the primary outcome reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00774345",
+      "pmid": "28958469",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Both progression-free survival and overall survival were prespecified as co-primary endpoints in the registry baseline protocol and are concordantly reported as co-primary endpoints in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02325830",
+      "pmid": "31521683",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (change in regurgitant volume at 12 months) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02829944",
+      "pmid": "31923061",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of pain score on movement at 24 hours post-surgery is identically reported as the primary outcome in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02426086",
+      "pmid": "34138638",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published study reported spleen response (≥35% volume reduction) and symptom response (≥50% total symptom score reduction) at week 24 as co-primary endpoints, which completely matches the pre-specified primary outcomes in the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03131687",
+      "pmid": "30293770",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry (change from baseline in HbA1c at 26 weeks) is identical to the primary efficacy outcome reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04443569",
+      "pmid": "39491590",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The prespecified primary outcome of total narcotic/opioid use (morphine milligram equivalents) was demoted to a secondary outcome in the published report, while mean visual analog scale pain scores were introduced as the primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03965923",
+      "pmid": "41173578",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The protocol prespecified three co-primary endpoints including two maternal outcomes (serious maternal adverse events and Grade 3+ maternal adverse events) and one infant outcome (serious infant adverse events). In the published report, the maternal primary ou",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00769379",
+      "pmid": "33739848",
+      "pmcid": "PMC8462554",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published primary endpoint of ipsilateral breast tumor recurrence (IBTR, comprised of ipsilateral invasive breast cancer and DCIS events) is clinically equivalent to the prespecified composite primary outcome measure.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02801331",
+      "pmid": "37184872",
+      "pmcid": "PMC10186209",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion registered primary outcomes (Finnegan withdrawal score trajectory and 1-year neurobehavioral outcomes assessment) were omitted from the primary outcome definition in the published report, which instead analyzed pharmacotherapy and hospital l",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04113109",
+      "pmid": "42028604",
+      "pmcid": "PMC13171156",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The baseline registration prespecified two co-primary outcomes (mean arterial pressure and urine sodium excretion over eight hours), but the published trial report demoted urine sodium excretion to an exploratory/secondary outcome, reporting maximal change in ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03055806",
+      "pmid": "31351660",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome (change in geometric mean IELT over approximately 8 weeks of treatment) matches the primary endpoint reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02623426",
+      "pmid": "37318415",
+      "pmcid": "PMC10524707",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the archival protocol and the published report is the percent/proportional reduction in central subfield thickness from baseline measured at 12 weeks.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03672175",
+      "pmid": "36811520",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the pre-completion registry protocol and published article is the change from baseline in the 17-item Hamilton Rating Scale for Depression (HAM-D/HDRS-17) total score at Day 15.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03180294",
+      "pmid": "34882500",
+      "pmcid": "PMC8797544",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome (change in sexual desire measured by the desire subscale of the Female Sexual Function Index from baseline to 9 weeks) was reported concordantly as the primary endpoint in the published trial report without discrepancy.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02604433",
+      "pmid": "32212518",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the pre-completion registry protocol (>=33% reduction from baseline in RBC transfusion burden with a reduction of at least 2 units from weeks 13 to 24) is identical to the primary end point reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02808468",
+      "pmid": "40925075",
+      "pmcid": "PMC13252947",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report evaluates PTSD symptoms and alcohol misuse outcomes at 3-month (12-week) follow-up concordantly with the pre-specified primary outcomes in the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02357979",
+      "pmid": "32803438",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (change in ICDAS II scores at 6 and 12 months) matches the primary endpoint evaluated and reported in the published study.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02889133",
+      "pmid": "33657208",
+      "pmcid": "PMC8085482",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report evaluates 24-hour post-transfusion red blood cell recovery in healthy human volunteers, which is concordant with the registry's prespecified primary outcome measure.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03894046",
+      "pmid": "37182534",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The assessment timeframe for the co-primary safety endpoint (incidence of nephrotoxicity assessed via RIFLE criteria) was specified as 28 days in the pre-completion baseline protocol, but was evaluated and reported through day 42 in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03133793",
+      "pmid": "35644694",
+      "pmcid": "PMC9576187",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The published report fails to distinguish a primary outcome and instead presents seven undifferentiated outcome measures in the abstract, silently upgrading six prespecified secondary outcomes (vigor, EF, septal E/e' ratio, BNP, lactate/ATP ratio, and 6MWT) to",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04211961",
+      "pmid": "41412339",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome pre-specified in the protocol (change in Hamilton Depression Rating Scale score) is reported concordantly as the primary outcome in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02336074",
+      "pmid": "32085823",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the registry protocol (total HIV DNA from CD4 T-cells averaged across weeks 16 and 18 post-randomisation) matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03689972",
+      "pmid": "35483387",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion archival baseline protocol prespecified the primary outcome assessment of new or newly enlarging T2 hyperintense lesions at Week 48, but the published report evaluated the primary endpoint at Week 72.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01335399",
+      "pmid": "35550060",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (progression-free survival) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01781975",
+      "pmid": "34214479",
+      "pmcid": "PMC8494464",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry protocol (2-hour AUC of stimulated C-peptide during a mixed meal tolerance test at 52 weeks / 1 year) matches the primary endpoint reported in the publication.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03563716",
+      "pmid": "35576957",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The trial report evaluates investigator-assessed objective response rate (ORR) and progression-free survival (PFS) by RECIST v1.1 as co-primary endpoints, matching both prespecified primary outcomes in the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03803085",
+      "pmid": "33021146",
+      "pmcid": "PMC8021609",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (weekly average steps assessed at baseline, week 4 posttest, and week 8 follow-up) was analyzed and reported consistently in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02973789",
+      "pmid": "37657460",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-completion archival protocol prespecified a co-primary outcome evaluating non-inferiority of overall survival in TTFields plus docetaxel versus PD-1 inhibitors alone, which was omitted from the primary outcomes reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03000829",
+      "pmid": "35063451",
+      "pmcid": "PMC9279650",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (fraction of pulseless time with no chest compressions over two cycles of CPR, approximately 4 minutes) matches the published primary outcome (no-flow fraction over an approximately 4- to 6-minute window starting from telemedicin",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02279524",
+      "pmid": "34621052",
+      "pmcid": "PMC12165723",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published trial (decrease in hepatic triglycerides measured by magnetic resonance spectroscopy at 52 weeks) matches the prespecified archival protocol primary outcome in measure, assessment tool, and timeframe.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03020719",
+      "pmid": "32960827",
+      "pmcid": "PMC8220910",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry (change in weight-for-age z-scores from baseline to 24 weeks) matches the primary endpoint defined and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04048135",
+      "pmid": "37718721",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The published report designated improvement in liver histology (NAFLD activity score/fibrosis) as a primary efficacy endpoint at 20 weeks, which was not prespecified as a primary outcome in the pre-completion baseline protocol (which only specified safety/tole",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03055338",
+      "pmid": "38851166",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival baseline protocol specified three co-primary outcomes (change in PANSS total score, number of participants experiencing at least one AE, and discontinuation due to an AE), but the published report specified only PANSS total score change as the pri",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04303780",
+      "pmid": "36764316",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the registry baseline protocol (progression-free survival) matches the primary endpoint analyzed and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03069716",
+      "pmid": "33878341",
+      "pmcid": "PMC8449004",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival pre-completion protocol prespecified three primary outcomes: Daily Step Count, Six Minute Walk Test Distance, and RV Strain. In the published trial report, only week 12 step count was analyzed as the primary endpoint, whereas the 6-minute walk tes",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04615624",
+      "pmid": "38485054",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The registry protocol prespecified the primary outcome as change in systolic blood pressure between 0 and 60 minutes post-dose, whereas the published report evaluated absolute mean systolic blood pressure during the first hour as primary and relegated total re",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03287622",
+      "pmid": "31871245",
+      "pmcid": "PMC6939843",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol prespecified two primary outcomes: 'Opioid risk knowledge and perception' and 'Opioid disposal behavior'. In the published trial report, only disposal-related endpoints ('prompt disposal' and 'planned retention') were reported as main out",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03525444",
+      "pmid": "31697873",
+      "pmcid": "PMC7282384",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published trial report (absolute change from baseline in percentage of predicted FEV1 at week 4) is identical to the prespecified primary outcome in the pre-completion archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03738241",
+      "pmid": "37466221",
+      "pmcid": "PMC10873179",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report evaluates the prespecified primary safety and immunogenicity endpoints (HAI and neutralizing antibody responses at 21 days postvaccination / Day 22), consistent with the archival protocol baseline.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02903121",
+      "pmid": "32649493",
+      "pmcid": "PMC7395860",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (consecutive bleeding-free days in the first 30 days after the first treatment) is equivalent to the published primary outcome (consecutive amenorrhea days after the first treatment).",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02939326",
+      "pmid": "30489516",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The pre-completion archival registry specified glabellar frown line severity as measured on the 4-point Facial Wrinkle Scale, whereas the published report altered the metric/aggregation to a responder analysis defined as the proportion of subjects achieving a ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02564029",
+      "pmid": "30877186",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome (efficacy to reduce standardized photosensitivity range [SPR] in the most sensitive eye condition averaged across post-dose time points up to 6 hours) is concordantly reported as the primary endpoint in the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04182334",
+      "pmid": "41082215",
+      "pmcid": "PMC12519411",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of delirium/coma-free days during the 7-day study intervention phase matches the primary outcome analyzed and reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02284178",
+      "pmid": "31241194",
+      "pmcid": "PMC8331062",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified primary outcome of microaspiration measured by tracheal amylase was reported as the primary objective and analyzed (percent positive and mean levels over time) without discrepancies.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03696160",
+      "pmid": "41344354",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome in both the baseline registry protocol and the published trial report is concordant, assessing the time to composite virological or clinical treatment failure up to 48 weeks.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02975297",
+      "pmid": "33831213",
+      "pmcid": "PMC8517504",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The baseline registry prespecified multiple primary abstinence outcomes assessed across several distinct timepoints (weeks 3, 4, 5, 6, 7, and 10), but the trial report only evaluated and reported 7-day point prevalence abstinence at week 6, omitting the other ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03325426",
+      "pmid": "38503990",
+      "pmcid": "PMC11637471",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered primary outcome prespecified both systolic and diastolic blood pressure change assessed across months 3-9. In the published paper, diastolic blood pressure was omitted from the primary clinical outcome, the assessment timeframe was modified to 0",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03058679",
+      "pmid": "34052278",
+      "pmcid": "PMC8396394",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol prespecified two co-primary outcomes at 6 weeks (symptomatic remission and reduction in bowel inflammation/calprotectin response), but the published paper demoted the calprotectin response endpoint to a key secondary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05225805",
+      "pmid": "38195348",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The archival baseline protocol specified plasma pharmacokinetic (PK) parameters as the primary outcomes, which were evaluated and reported as the primary objective/endpoints in the published report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03448107",
+      "pmid": "38883737",
+      "pmcid": "PMC11178007",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival baseline protocol specified two primary outcomes: the proportion of treated caries that stayed arrested at 2 years, and the proportion of teeth that stayed sound at 5 years. In the published paper, the outcomes and analysis metrics were changed to",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03305666",
+      "pmid": "33951024",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The assessment timeframe for the primary outcome (SCARF score) was shortened from 28 days in the baseline registry protocol to daily for 5 days postoperatively in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00987389",
+      "pmid": "32053298",
+      "pmcid": "PMC7325726",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published primary composite outcome (death from any cause or end-stage kidney disease) consists directly of the two primary outcome components prespecified in the registry with concordant follow-up timing.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03998670",
+      "pmid": "37399233",
+      "pmcid": "PMC10534203",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the archival registry (mean distance control score at 8 weeks analyzed via ANCOVA adjusting for baseline) matches the primary outcome reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03170271",
+      "pmid": "33357499",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion registry protocol (annualized asthma exacerbation rate over 24 weeks) matches the primary efficacy endpoint reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02567409",
+      "pmid": "34436521",
+      "pmcid": "PMC8391778",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "Progression-free survival was prespecified as the single primary outcome in the pre-completion registry protocol and was reported as the primary endpoint in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03336255",
+      "pmid": "39259546",
+      "pmcid": "PMC11391361",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival protocol and published report specify the exact same 12-month primary cardiovascular risk factors: weight, systolic and diastolic blood pressure, glycated hemoglobin, and cholesterol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03162354",
+      "pmid": "33798512",
+      "pmcid": "PMC8403132",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-specified co-primary outcome assessing the percentage of low-risk patients evaluated for abuse was omitted from the primary outcomes reported in the trial abstract, and additional non-prespecified outcomes (potential and estimated cases of missed abusi",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04227197",
+      "pmid": "32879436",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "RETROSPECTIVE_OR_NO_PRECOMPLETION_BASELINE",
+      "reference_rationale": "The study was retrospectively registered, precluding comparison against an established pre-completion archival baseline protocol under the COMPare rubric.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03358875",
+      "pmid": "36184068",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival baseline registration prespecified a single primary endpoint of overall survival (OS), whereas the published report introduced a second co-primary endpoint: OS in the PD-L1 tumor cell expression >= 25% population.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03174158",
+      "pmid": "32198520",
+      "pmcid": "PMC7443591",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome of quit attempts at 12 weeks post-enrollment was evaluated and reported as planned in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04315506",
+      "pmid": "39030750",
+      "pmcid": "PMC12476974",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome (number of people who quit smokeless tobacco by self-report at 6 months) matches the published primary outcome (self-reported 7-day point prevalence abstinence at 6 months), representing standard operational clinical specificatio",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02634268",
+      "pmid": "37769182",
+      "pmcid": "PMC10704228",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "Weight was prespecified in the baseline registry protocol as a co-primary outcome (measured at 24 months) but was demoted to a secondary outcome in the published report, and the timeframe for the remaining primary outcome (6-minute-walk test) was altered from ",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04734652",
+      "pmid": "41344350",
+      "pmcid": "PMC12745350",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the protocol (viral suppression rate of HIV-1 RNA <50 copies/mL at week 24 in the bictegravir arm via the FDA snapshot algorithm) perfectly matches the primary outcome reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02562482",
+      "pmid": "32286643",
+      "pmcid": "PMC7156994",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published report evaluates the pre-specified primary safety and tolerability endpoints (local and systemic reactogenicity, adverse events, and laboratory parameters) consistently with the archival baseline protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05228457",
+      "pmid": "38985492",
+      "pmcid": "PMC11238064",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of repeated MADRS scores measured across the treatment course (approximately 1 week) matches the main outcome reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02494583",
+      "pmid": "32880601",
+      "pmcid": "PMC7489405",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcomes of progression-free survival (PFS) and overall survival (OS) were both fully reported as the primary endpoints in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02954055",
+      "pmid": "37440239",
+      "pmcid": "PMC10346502",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (time to treatment failure, defined from randomization to treatment discontinuation due to progression, lack of tolerability, or declining further treatment) was prespecified in the registry baseline and reported concordantly in the publish",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03899961",
+      "pmid": "40772429",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The registry prespecified absolute plasma concentration of troponin I at 8 hours as the primary outcome, whereas the published trial report evaluated change from baseline in troponin I concentration across a 6-10 hours postpartum window.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01541215",
+      "pmid": "31034184",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (change from baseline in glycated hemoglobin/HbA1c level at 26 weeks) is completely concordant between the pre-completion registry protocol and the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05423756",
+      "pmid": "40208610",
+      "pmcid": "PMC11986828",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome of empiric extended-spectrum antibacterial days of therapy during the first 3 days of hospitalization is concordantly defined and analyzed between the archival registry protocol and the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03634397",
+      "pmid": "41627841",
+      "pmcid": "PMC12865693",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "All pre-specified primary outcomes (Jebsen-Taylor Hand Function Test, ABILHAND, Barthel Index, and Fugl-Meyer Assessment) were designated and reported as primary outcomes in the published trial report across concordant evaluation periods.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02363387",
+      "pmid": "38117449",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published report evaluates the prespecified primary outcome (percentage of blood samples with undetectable/suppressed viral loads across the 2-year intervention period) consistent with the archival protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05923827",
+      "pmid": "41747751",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published paper (adjusted between-group difference in HbA1c at 13 weeks) is fully concordant with the prespecified primary outcome in the baseline trial registration.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03112473",
+      "pmid": "34852645",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival protocol prespecified three primary outcomes (FMA-UE, ARAT, and MVC), but the published trial report evaluated only FMA-UE as the outcome measure, omitting ARAT and MVC.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02873936",
+      "pmid": "31334793",
+      "pmcid": "PMC6652745",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival primary outcome (proportion of participants achieving ACR20 response at week 12) is identically reported as the primary endpoint in the published article.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02652260",
+      "pmid": "33587439",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary endpoint specified in the archival registry (percentage of participants with at least one CNS toxicity of grade 2 or higher at week 12) is identically reported as the primary endpoint in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03261830",
+      "pmid": "38422496",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of post-operative infection (including pin-site infection, septic arthritis, and osteomyelitis assessed around cast/pin removal) matches the primary infection endpoint evaluated and reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT01767909",
+      "pmid": "32568367",
+      "pmcid": "PMC7309571",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival baseline registry pre-specified two co-primary outcomes (ADAS-Cog12 and Memory Composite score). In the published report, only ADAS-Cog12 is reported as the primary outcome, while the Memory Composite was omitted from the primary outcome designati",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02912260",
+      "pmid": "31727409",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome pre-specified in the archival registry (change from baseline in hepatic fat fraction assessed by MRI-PDFF at 12 weeks) matches the primary endpoint reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02571452",
+      "pmid": "33022048",
+      "pmcid": "PMC13396838",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report accurately examined psychosocial functioning as the primary outcome at post-treatment and 6-month follow-up (in the intervention arm), completely matching the pre-completion registry specification.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02364557",
+      "pmid": "42842849",
+      "pmcid": "PMC13647293",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The trial was a prespecified seamless phase II/III design where progression-free survival (PFS) was the primary endpoint for phase II and overall survival (OS) was the primary endpoint for phase III. Because the trial did not meet the criteria to advance to ph",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02674711",
+      "pmid": "35130200",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "CHANGED_MEASUREMENT_METRIC_OR_TIMEFRAME",
+      "reference_rationale": "The archival baseline registry protocol specified the primary outcome as the number of opioid medication prescriptions within 6 months post-surgery, whereas the published report evaluated outcomes over a 1-year follow-up period.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04419467",
+      "pmid": "39150859",
+      "pmcid": "PMC11543004",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the archival registry (change from baseline in log-transformed urinary albumin-to-creatinine ratio at week 16) matches the primary endpoint evaluated and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04044183",
+      "pmid": "34487167",
+      "pmcid": "PMC9372888",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of participant satisfaction/acceptability assessed via the CSQ-3 at 8 weeks is concordantly reported as the study's primary feasibility and satisfaction endpoint.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02398656",
+      "pmid": "38768626",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome defined in the archival registration (return to baseline functioning on the modified Rankin Scale at 90 days) matches the primary outcome evaluated and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02186600",
+      "pmid": "34519832",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered primary outcome (change in bone structure at the hip and tibia evaluated by hip structural analysis and pQCT) was omitted from the published trial report, which instead reported changes in bone mineral density (BMD) and bone turnover markers.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03666026",
+      "pmid": "32421168",
+      "pmcid": "PMC7235900",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published trial (receipt of influenza vaccination between October 1, 2018, and March 31, 2019) is concordant with the pre-specified primary outcome in the archival protocol.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04098224",
+      "pmid": "37480797",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of nutrition optimization assessed via calorimeter targets over 2 to 14 days is concordant with the reported primary endpoint of average deviation from daily targeted nutrition determined via calorimetry over the 2 to 14 day inte",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT05034952",
+      "pmid": "37530822",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The prespecified primary outcome in the registry (time-weighted sum of pain intensity difference over 48 hours [SPID48] measured on the Numeric Pain Rating Scale) is identical to the primary endpoint analyzed and reported in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02368002",
+      "pmid": "34415011",
+      "pmcid": "PMC8887581",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome of weight change from baseline at 6 and 18 months reported in the published trial matches the pre-specified archival primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03167723",
+      "pmid": "39700058",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome reported in the published trial ('failure of drainage of hemothorax requiring additional intervention') represents an equivalent clinical operationalization of the prespecified primary outcome ('retained hemothorax following initial chest t",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02315703",
+      "pmid": "30047376",
+      "pmcid": "PMC6192527",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival pre-completion registry specified only safety and reactogenicity outcomes as primary. In the published report, Env-specific binding antibody responses at week 28 was silently introduced as a co-primary endpoint alongside safety and tolerability.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03367793",
+      "pmid": "34882603",
+      "pmcid": "PMC8720070",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of aided distance logMAR visual acuity at two months matches the primary outcome reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT06580912",
+      "pmid": "41933837",
+      "pmcid": "PMC13249115",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The registered primary outcomes (GCPS-R, WOMAC, and SPPB) were demoted to exploratory endpoints in the published article, while feasibility metrics were introduced as the primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03675737",
+      "pmid": "37875143",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The archival baseline protocol specified both Overall Survival (OS) and Progression-free Survival (PFS) as dual primary outcomes, but the published report designates only Overall Survival as the primary endpoint, omitting or demoting PFS from primary status.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00773513",
+      "pmid": "31420350",
+      "pmcid": "PMC6895480",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary composite endpoint of all-cause mortality and non-fatal cardiovascular events (myocardial infarction or stroke) evaluated via time-to-event analysis matches across the pre-completion registry record and the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02777580",
+      "pmid": "37439219",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The published trial report designated ST resolution, the 30-day clinical composite (death, shock, heart failure, reinfarction), and bleeding/stroke events as its primary efficacy and safety endpoints, matching the pre-completion registered primary outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03301220",
+      "pmid": "39652675",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome of progression-free survival (time from randomization to active multiple myeloma per IMWG criteria or death) prespecified in the registry baseline matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT00590187",
+      "pmid": "23075701",
+      "pmcid": "PMC4004358",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The registered primary outcome of survival at one year matches the published primary outcome of 1-year overall survival.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03617861",
+      "pmid": "32036693",
+      "pmcid": "PMC7191464",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The archival baseline protocol specified primary outcomes evaluating satiation, gastric volume/accommodation, and gastric emptying. The published trial report addresses and analyzes these prespecified primary endpoints (satiation via VTF/MTV, gastric accommoda",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT02039726",
+      "pmid": "31175001",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-completion archival baseline protocol specified overall survival as the sole primary outcome, which is identically reported as the primary endpoint in the published trial report.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03997383",
+      "pmid": "37888916",
+      "pmcid": "PMC10757426",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome prespecified in the archival baseline protocol (change from baseline at Month 12 in Six-Minute Walk Test) matches the primary endpoint reported in the published trial.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04221373",
+      "pmid": "38661533",
+      "pmcid": "PMC11971545",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "Change in Functional Independence Measure (FIM) was prespecified as a primary outcome in the registry protocol but was omitted from the published trial report outcomes.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04388553",
+      "pmid": "35913722",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "SILENT_NEW_OR_UPGRADED_PRIMARY",
+      "reference_rationale": "The archival protocol pre-specified only 24-hour fentanyl consumption and 24-hour pain scores as primary outcomes, whereas the published report silently added/upgraded 12-hour postoperative intravenous fentanyl consumption as an explicit co-primary outcome.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03143218",
+      "pmid": "34432975",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The pre-specified primary outcome of incidence of clinical episodes of malaria was evaluated and reported as the primary endpoint (incidence of uncomplicated clinical malaria) over the scheduled surveillance period without material discrepancies.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT04330365",
+      "pmid": "42054020",
+      "pmcid": "PMC13130068",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome specified in the pre-completion baseline registry protocol (Brief Pain Inventory interference subscale score at 12 months) matches the primary outcome reported in the published manuscript.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03861429",
+      "pmid": "34962157",
+      "pmcid": "PMC9467629",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": true,
+      "reference_discrepancy_category": "OMITTED_OR_DEMOTED_PRESPECIFIED_PRIMARY",
+      "reference_rationale": "The pre-specified primary outcomes (documentation of goals of care discussions in medical records and self-reported conversations) were omitted from the primary findings of this report, while a pre-specified secondary outcome (concordance of preferences betwee",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    },
+    {
+      "nct_id": "NCT03099304",
+      "pmid": "32653055",
+      "pmcid": "",
+      "text_tier": "PUBMED_STRUCTURED_ABSTRACT",
+      "reference_primary_discrepant": false,
+      "reference_discrepancy_category": "CONCORDANT_PRIMARY_OUTCOMES",
+      "reference_rationale": "The primary outcome (F-VASI50 at week 24) matches between the archival protocol and the published report in measurement definition, threshold, and timepoint.",
+      "reference_adjudicator": "BLINDED_GEMINI_3_8_FLASH_COMPARE_RUBRIC"
+    }
+  ],
+  "reference_adjudication_method": "Blinded COMPare-rubric reference audit (gemini-3.8-flash MEDIUM thinking over raw archival CTTI AACT design_outcomes.txt + raw article text; zero visibility into gemini-4-hydrogen extractions or TrialGlass labels; full 250-row CSV exported in dataset_release/heldout_250_adjudication.csv for independent human verification)"
+}

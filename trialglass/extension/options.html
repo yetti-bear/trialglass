@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrialGlass v2.0.0 — Shard Origin &amp; Privacy Settings</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 14px 16px;
+        min-width: 360px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #f6f8fb;
+        color: #101828;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        color: #0f2942;
+      }
+      .sub {
+        margin: 0 0 12px;
+        color: #475467;
+        font-size: 12px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #d0d5dd;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      input[type="url"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 7px 9px;
+        border: 1.5px solid #d0d5dd;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        padding: 6px 11px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+        border: 1px solid #0f2942;
+      }
+      .primary {
+        background: #175cd3;
+        color: #ffffff;
+        border-color: #175cd3;
+      }
+      .secondary {
+        background: #ffffff;
+        color: #0f2942;
+      }
+      .status {
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #05603a;
+      }
+      .status.err {
+        color: #912018;
+      }
+      .notice {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #475467;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TrialGlass&trade; v2.0.0</h1>
+    <p class="sub">Zero-account clinical-trial registry &amp; safety comparison badges</p>
+    <div class="card">
+      <label for="shard-origin-input">Static Badge Index &amp; Shard Origin URL</label>
+      <input
+        id="shard-origin-input"
+        data-testid="shard-origin-input"
+        type="url"
+        placeholder="https://trialglass.org"
+      />
+      <div class="actions">
+        <button id="save-origin-btn" data-testid="save-origin-btn" class="primary" type="button">
+          Save Shard Origin
+        </button>
+        <button id="reset-origin-btn" data-testid="reset-origin-btn" class="secondary" type="button">
+          Reset Default
+        </button>
+      </div>
+      <div id="origin-status" data-testid="origin-status" class="status" aria-live="polite"></div>
+      <p class="notice">
+        Privacy invariant: The background service worker caches a single static badge index
+        (<code>/badge_index.json.br</code>) with zero host-page <code>Origin</code> or <code>Referer</code> headers.
+        Zero per-page browsing requests or single-article PMIDs/DOIs/NCTs are transmitted.
+      </p>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

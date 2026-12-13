@@ -1,0 +1,219 @@
+name: TrialGlass Weekly ClinicalTrials.gov Pre-Completion Archiver + PMC Delta-Sync & Pages Deploy
+
+on:
+  # M1 Containment: Scheduled cron remains manual (`workflow_dispatch`) until v2.0.0 production approval.
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Rolling LastUpdatePostDate lookback window in days"
+        required: false
+        default: "14"
+      max_new_rcts:
+        description: "Maximum newly completed RCTs to ingest in this sync"
+        required: false
+        default: "200"
+      dry_run:
+        description: "Dry-run only (poll ClinicalTrials.gov v2 delta counts without committing or deploying)"
+        required: false
+        type: boolean
+        default: false
+      force_deploy_pages:
+        description: "Deploy pages_dist/ to Cloudflare Pages even when 0 new trials changed"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: trialglass-weekly-delta-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  delta-sync-verify-and-deploy:
+    name: "Pre-Completion Baseline Archive + Completed Delta-Sync -> T1-T7 Gate -> Artifact"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main branch (full history for git-history trademark & email guard)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Deno 2.9.9
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: "2.9.9"
+
+      - name: Set up Node.js 22 (for Wrangler Cloudflare Pages deploy)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Install Python & Headless Chromium Playwright dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+
+      - name: Run Prospective Pre-Completion Archiver & Incremental Completed RCT Delta-Sync
+        id: sync
+        env:
+          PYTHONPATH: "."
+          PYTHONIOENCODING: "utf-8"
+          INPUT_LOOKBACK: ${{ inputs.lookback_days || '14' }}
+          INPUT_MAX_NEW: ${{ inputs.max_new_rcts || '200' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            EXTRA_FLAGS="--dry-run"
+          fi
+          python -m trialglass.pipeline.weekly_delta_sync \
+            --lookback-days "${INPUT_LOOKBACK}" \
+            --max-new-rcts "${INPUT_MAX_NEW}" \
+            --github-output "${GITHUB_OUTPUT}" \
+            ${EXTRA_FLAGS}
+
+      - name: Assemble 8,205-file Cloudflare Pages bundle & enforce full T1-T7 verification gate
+        env:
+          PYTHONPATH: "."
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          python scripts/check_trademark.py --scan-git-history
+          python -m trialglass.pipeline.build_pages_dist
+          python -m pytest trialglass/pipeline/tests trialglass/web/tests -v
+
+      - name: Upload verified delta-sync bundle for Stage 2 production promotion
+        if: >-
+          inputs.dry_run != true &&
+          (steps.sync.outputs.has_changes == 'true' || inputs.force_deploy_pages == true)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trialglass-verified-delta
+          path: |
+            trialglass/data_corpus/
+            trialglass/BENCHMARK_REPORT.md
+            trialglass/dataset_release/
+          if-no-files-found: error
+
+      - name: Write Weekly Observatory Summary to GitHub Step Summary
+        if: always()
+        run: |
+          {
+            echo "## TrialGlass Weekly Longitudinal Observatory Sync (Stage 1 Verified)"
+            echo ""
+            echo "| Metric | Value |"
+            echo "| :--- | :--- |"
+            echo "| **Lookback Floor (`LastUpdatePostDate`)** | \`${{ steps.sync.outputs.since_date || 'n/a' }}\` |"
+            echo "| **Newly Archived Pre-Completion Recruiting/Active RCT Baselines** | **\`${{ steps.sync.outputs.precompletion_baselines_archived || '0' }}\`** |"
+            echo "| **Newly Added Completed RCTs** | **\`${{ steps.sync.outputs.new_rcts_added || '0' }}\`** |"
+            echo "| **Existing RCTs With Updated `v_final` / SAEs (`v_baseline` Preserved)** | **\`${{ steps.sync.outputs.existing_rcts_refreshed || '0' }}\`** |"
+            echo "| **Total Distinct Audited RCTs** | **\`${{ steps.sync.outputs.total_distinct_rcts || 'n/a' }}\`** |"
+            echo "| **Total Audited Trial Publications** | **\`${{ steps.sync.outputs.total_publications || 'n/a' }}\`** |"
+          } >> "${GITHUB_STEP_SUMMARY}"
+    outputs:
+      has_changes: ${{ steps.sync.outputs.has_changes }}
+      new_rcts_added: ${{ steps.sync.outputs.new_rcts_added }}
+      existing_rcts_refreshed: ${{ steps.sync.outputs.existing_rcts_refreshed }}
+      total_distinct_rcts: ${{ steps.sync.outputs.total_distinct_rcts }}
+
+  promote-production:
+    name: "Stage 2 Gate (production Environment): Commit Delta & Deploy https://trialglass.org"
+    needs: [delta-sync-verify-and-deploy]
+    if: >-
+      inputs.dry_run != true &&
+      (needs.delta-sync-verify-and-deploy.outputs.has_changes == 'true' || inputs.force_deploy_pages == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://trialglass.org
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node.js 22 (for Wrangler Cloudflare Pages deploy)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Download Stage-1 verified delta artifacts into trialglass/ (matching upload-artifact LCA root)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: trialglass-verified-delta
+          path: trialglass
+
+      - name: Commit additive seed_deltas, pre-completion baseline vault, BENCHMARK_REPORT.md & dataset_release to main
+        if: needs.delta-sync-verify-and-deploy.outputs.has_changes == 'true'
+        env:
+          HAS_CHANGES: ${{ needs.delta-sync-verify-and-deploy.outputs.has_changes }}
+          NEW_CNT: ${{ needs.delta-sync-verify-and-deploy.outputs.new_rcts_added }}
+          UPD_CNT: ${{ needs.delta-sync-verify-and-deploy.outputs.existing_rcts_refreshed }}
+          TOT_CNT: ${{ needs.delta-sync-verify-and-deploy.outputs.total_distinct_rcts }}
+        run: |
+          git config user.name "trialglass-sync-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A \
+            trialglass/data_corpus/ \
+            trialglass/BENCHMARK_REPORT.md \
+            trialglass/dataset_release/
+          if git diff --cached --quiet; then
+            echo "::error::Stage 1 reported has_changes=true, but no delta files were staged under trialglass/!"
+            exit 1
+          fi
+          git commit -m "chore(trialglass): weekly CT.gov+PMC sync (+${NEW_CNT} new, ~${UPD_CNT} updated; ${TOT_CNT} total RCTs)"
+          git push origin HEAD:main
+
+      - name: Build verified pages_dist in secret-free step
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m trialglass.pipeline.build_pages_dist
+
+      - name: Check Cloudflare Pages credentials availability
+        id: cf_creds
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "${CF_TOKEN}" ] && [ -n "${CF_ACCT}" ]; then
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Deploy verified pages_dist to https://trialglass.org
+        if: steps.cf_creds.outputs.configured == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOT_CNT: ${{ needs.delta-sync-verify-and-deploy.outputs.total_distinct_rcts }}
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          COMMIT_SHA="$(git rev-parse --short HEAD)"
+          npx --yes wrangler@4.14.0 pages deploy trialglass/pages_dist \
+            --project-name=trialglass \
+            --branch=main \
+            --commit-hash="${COMMIT_SHA}" \
+            --commit-message="Weekly automated sync (${TOT_CNT} RCTs)" \
+            --commit-dirty=false

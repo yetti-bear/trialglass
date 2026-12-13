@@ -1,0 +1,39 @@
+{
+  "upload_type": "software",
+  "version": "2.0.0",
+  "title": "TrialGlass: Longitudinal Clinical-Trial Outcome-Switching and Serious-Adverse-Event Counter-Protocol (2017-2026 U.S. Federal Randomized Census)",
+  "creators": [
+    {
+      "name": "Yettick, Jordan R.D.",
+      "affiliation": "TrialGlass Research Initiative",
+      "orcid": "0009-0006-9083-3314"
+    }
+  ],
+  "description": "Zero-server longitudinal clinical-trial transparency engine, 8,192-shard k-anonymous web observatory (https://trialglass.org), Two-Phase W3C CSP air-gapped peer-review PDF dropzone, and cross-browser Manifest V3 WebExtension auditing the 2017-2026 U.S. federal randomized trial census across 118 monthly CTTI AACT design_outcomes archives with 100% byte-exact SHA-256 verified quotes and deterministic integer SAE accounting. Executable software source code is licensed under GNU AGPL-3.0-only (commercial closed-source dual-licensing reserved to Jordan R.D. Yettick); compilation selection, structured 5-element taxonomies, and datasets (trialglass/data_corpus/, trialglass/dataset_release/) are licensed under CC-BY-NC-4.0, while underlying U.S. federal ClinicalTrials.gov facts remain public domain (17 U.S.C. 105) and verbatim article quotes remain under their respective publisher/CC licenses (see NOTICE, LICENSE-DATA, and COMMERCIAL_LICENSING.md).",
+  "access_right": "open",
+  "license": "agpl-3.0-only",
+  "notes": "Dual-layer license notice: Executable software source code is licensed under AGPL-3.0-only (commercial exceptions via jordan@yettibear.com; Mozilla PDF.js vendored under Apache-2.0). Compilation datasets (trialglass/data_corpus/, trialglass/dataset_release/) are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC-4.0; see LICENSE-DATA), subject to upstream public-domain (17 U.S.C. 105) and third-party publisher/CC license rights on verbatim short quotes (see NOTICE). TrialGlass is a trademark of Jordan R.D. Yettick.",
+  "keywords": [
+    "clinical trials",
+    "outcome switching",
+    "serious adverse events",
+    "CONSORT",
+    "ClinicalTrials.gov",
+    "CTTI AACT",
+    "COMPare",
+    "research integrity",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://trialglass.org",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1186/s13063-019-3173-2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

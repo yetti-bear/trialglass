@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0.0",
+  "distinct_rcts": 8294,
+  "total_compressed_bytes": 51482466,
+  "max_chunk_bytes": 6684328,
+  "files": {
+    "registry_history_raw.json": {
+      "uncompressed_bytes": 384009220,
+      "sha256": "4dd12cb0957e23212edcf8a2430dd8e77cef602445b8c6b4081a9f269b7bfeb1",
+      "parts": [
+        "registry_history_raw.json.part00.br",
+        "registry_history_raw.json.part01.br",
+        "registry_history_raw.json.part02.br",
+        "registry_history_raw.json.part03.br",
+        "registry_history_raw.json.part04.br",
+        "registry_history_raw.json.part05.br",
+        "registry_history_raw.json.part06.br",
+        "registry_history_raw.json.part07.br",
+        "registry_history_raw.json.part08.br",
+        "registry_history_raw.json.part09.br",
+        "registry_history_raw.json.part10.br",
+        "registry_history_raw.json.part11.br"
+      ]
+    },
+    "aact_provenance_meta.json": {
+      "uncompressed_bytes": 7344,
+      "sha256": "95362e0494fb44e40e57a258dd2b4cbfe50aeefa0692bf2c54391482cd9d642a",
+      "parts": [
+        "aact_provenance_meta.json.part00.br"
+      ]
+    },
+    "literature_jats_parsed.json": {
+      "uncompressed_bytes": 121777817,
+      "sha256": "5617114240ee83898c03cb264532c678680c6e677b97e2f386933112dd543bb5",
+      "parts": [
+        "literature_jats_parsed.json.part00.br",
+        "literature_jats_parsed.json.part01.br",
+        "literature_jats_parsed.json.part02.br",
+        "literature_jats_parsed.json.part03.br"
+      ]
+    },
+    "openfda_drug_labels.json": {
+      "uncompressed_bytes": 25632,
+      "sha256": "38b47edd4f9e0e7f950ecc1077e42e98816934fb4b96158704c40a14c86332c1",
+      "parts": [
+        "openfda_drug_labels.json.part00.br"
+      ]
+    },
+    "compare_49_benchmark_corpus.json": {
+      "uncompressed_bytes": 10387839,
+      "sha256": "63abce8919e555936099275082b8f61493526024bc0010bcf00616b14d173166",
+      "parts": [
+        "compare_49_benchmark_corpus.json.part00.br"
+      ]
+    }
+  }
+}

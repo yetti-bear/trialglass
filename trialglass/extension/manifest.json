@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "TrialGlass: Clinical Trial Registry Badges",
+  "short_name": "TrialGlass",
+  "version": "2.0.0",
+  "minimum_chrome_version": "121",
+  "description": "Compare clinical trial papers against ClinicalTrials.gov endpoints and posted serious adverse events with zero tracking.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TrialGlass — Shard Origin & Privacy Settings",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "trialglass@trialglass.org",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://trialglass.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://pmc.ncbi.nlm.nih.gov/*",
+        "https://www.ncbi.nlm.nih.gov/pmc/*",
+        "https://europepmc.org/*",
+        "https://*.wikipedia.org/*",
+        "https://scholar.google.com/*",
+        "https://www.nejm.org/*",
+        "https://www.thelancet.com/*",
+        "https://jamanetwork.com/*",
+        "https://www.bmj.com/*",
+        "https://www.acpjournals.org/*",
+        "https://www.nature.com/*",
+        "https://academic.oup.com/*",
+        "https://www.ahajournals.org/*",
+        "https://ascopubs.org/*",
+        "https://www.sciencedirect.com/*",
+        "https://onlinelibrary.wiley.com/*",
+        "https://link.springer.com/*",
+        "https://*.biomedcentral.com/*",
+        "https://journals.plos.org/*",
+        "https://www.medrxiv.org/*",
+        "https://www.biorxiv.org/*",
+        "https://clinicaltrials.gov/*"
+      ],
+      "js": ["content_badge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

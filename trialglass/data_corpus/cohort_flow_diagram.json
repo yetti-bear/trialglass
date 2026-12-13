@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "generated_elapsed_sec": 100.6,
+  "ctgov_census_frame": {
+    "census_start_date": "2017-01-05",
+    "census_cutoff_date": "2026-12-13",
+    "ctgov_api_reported_total": 20135,
+    "ctgov_distinct_completed_randomized_fetched": 20135,
+    "excluded_missing_primary_outcomes_module": 0,
+    "excluded_missing_adverse_events_groups": 0,
+    "eligible_with_primary_outcomes_and_posted_saes": 20135
+  },
+  "aact_10yr_monthly_stream": {
+    "snapshot_count": 118,
+    "earliest_snapshot_date": "2017-01-05",
+    "latest_snapshot_date": "2026-12-13",
+    "total_design_outcomes_compressed_bytes_streamed": 18938282940,
+    "total_design_outcomes_rows_staged": 16599688,
+    "latest_auxiliary_tables": {
+      "milestones": {
+        "table_name": "milestones.txt",
+        "snapshot_date": "2026-12-13",
+        "snapshot_id": 4557,
+        "compressed_bytes": 8619014,
+        "deflate_sha256": "6a0e6f764df4ddd949e153a5ec807ea1c0a526394038042be79495c9e2da6974",
+        "physical_lines_scanned": 916604,
+        "matched_rows": 300568,
+        "gcs_uri": "gs://trialglass-census-aact/latest/milestones.jsonl.gz"
+      },
+      "drop_withdrawals": {
+        "table_name": "drop_withdrawals.txt",
+        "snapshot_date": "2026-12-13",
+        "snapshot_id": 4557,
+        "compressed_bytes": 6091774,
+        "deflate_sha256": "d65cf90c22711488fd81acddacdd024dcbdc537f24b487a053df9ac3cffb829d",
+        "physical_lines_scanned": 613341,
+        "matched_rows": 177767,
+        "gcs_uri": "gs://trialglass-census-aact/latest/drop_withdrawals.jsonl.gz"
+      },
+      "participant_flows": {
+        "table_name": "participant_flows.txt",
+        "snapshot_date": "2026-12-13",
+        "snapshot_id": 4557,
+        "compressed_bytes": 5223061,
+        "deflate_sha256": "42fdc4fc1761dc5eba1783947dba2a0e41a26a375eb2a73fe1918dd063f027e4",
+        "physical_lines_scanned": 81413,
+        "matched_rows": 20165,
+        "gcs_uri": "gs://trialglass-census-aact/latest/participant_flows.jsonl.gz"
+      },
+      "studies": {
+        "table_name": "studies.txt",
+        "snapshot_date": "2026-12-13",
+        "snapshot_id": 4557,
+        "compressed_bytes": 110791369,
+        "deflate_sha256": "d6f62df6b6248261ce9cf03500f75aa2f47e1a647eb7200132eb4a03dcd5afa8",
+        "physical_lines_scanned": 615838,
+        "matched_rows": 20182,
+        "gcs_uri": "gs://trialglass-census-aact/latest/studies.jsonl.gz"
+      }
+    }
+  },
+  "bigquery_warehouse": {
+    "table_row_counts": {
+      "census_studies": 20135,
+      "monthly_design_outcomes": 16599688,
+      "latest_milestones": 300568,
+      "latest_drop_withdrawals": 177767
+    },
+    "longitudinal_ledger": {
+      "bq_table": "trialglass-census.aact.longitudinal_trial_ledger",
+      "total_trials": 20135,
+      "registration_timing_distribution": {
+        "PRE_COMPLETION_ARCHIVED": 19163,
+        "RETROSPECTIVELY_REGISTERED": 628,
+        "POST_COMPLETION_ARCHIVE_ONLY": 344
+      },
+      "bytes_processed": 14193960822
+    }
+  },
+  "publication_screening_funnel": {
+    "ncts_evaluated_for_publications": 20135,
+    "ncts_without_eligible_linked_publication": 10341,
+    "ncts_with_eligible_trial_publications": 9794,
+    "total_selected_trial_publication_pairs": 15359,
+    "candidate_pubs_excluded_retracted_nih_s3": 8,
+    "candidate_pubs_excluded_non_trial_type_or_review": 4435,
+    "candidate_pubs_excluded_pre_completion_derived": 1,
+    "candidate_pubs_excluded_insufficient_abstract_and_no_oa_xml": 143,
+    "oa_jats_candidates": 7494,
+    "excluded_jats_pmid_mismatch_or_short": 22,
+    "excluded_jats_non_trial_article_type": 83,
+    "verified_fulltext_jats_articles": 7045,
+    "dropped_after_jats_type_or_short_abstract": 90,
+    "final_audited_distinct_rcts": 9779,
+    "final_audited_trial_publication_pairs": 15269,
+    "final_fulltext_pmc_jats_pairs": 7382,
+    "final_pubmed_structured_abstract_pairs": 7887,
+    "authoritative_nih_s3_license_distribution": {
+      "PUBMED_BIBLIOGRAPHIC_ABSTRACT": 7887,
+      "CC-BY-NC-ND": 1841,
+      "CC-BY-NC": 1569,
+      "CUSTOM_OR_AUTHOR_MANUSCRIPT": 255,
+      "CC-BY": 3668,
+      "CC0": 28,
+      "CC-BY-NC-SA": 13,
+      "CC-BY-ND": 8
+    }
+  },
+  "stage_a_and_final_release": {
+    "stage_a_excluded_protocols_or_design_only": 569,
+    "stage_a_excluded_reviews_or_meta_analyses": 710,
+    "final_released_census_distinct_rcts": 8280,
+    "final_released_census_trial_publication_pairs": 12001,
+    "final_released_dev_overlay_rcts": 14,
+    "final_released_total_indexed_rcts": 8294,
+    "final_released_census_timing_distribution": {
+      "PRE_COMPLETION_ARCHIVED": 8047,
+      "RETROSPECTIVELY_REGISTERED": 165,
+      "POST_COMPLETION_ARCHIVE_ONLY": 68
+    }
+  }
+}

@@ -1,0 +1,64 @@
+name: Verified Pre-Unblinding SAP / Protocol Amendment Submission (T2)
+description: Submit a publicly verifiable Statistical Analysis Plan (SAP) or pre-unblinding protocol amendment link so TrialGlass classifies an endpoint update as AMENDED_PRE_COMPLETION (T2 Yellow).
+title: "SAP Amendment Verification NCT00000000"
+labels: ["sap-amendment-verification", "t2-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **TrialGlass** accurate and complete. When a clinical trial modifies a pre-registered primary endpoint **prior to unblinding / data lock** under a documented Statistical Analysis Plan (`SAP`) or IRB/FDA protocol amendment, `TrialGlass` classifies the record as `AMENDED_PRE_COMPLETION` (**T2 Yellow**) rather than `SILENT_POST_COMPLETION_SWITCH`.
+
+        **Privacy Note:** Please submit only public, non-confidential documents (no patient PII and no confidential unpublished manuscripts).
+
+  - type: input
+    id: nct_id
+    attributes:
+      label: ClinicalTrials.gov Identifier (NCT ID)
+      description: Enter the 11-character federal registry ID.
+      placeholder: "NCT04280705"
+    validations:
+      required: true
+
+  - type: input
+    id: pmid_or_doi
+    attributes:
+      label: Linked Publication PMID and/or DOI
+      description: The published article evaluated against this registry record.
+      placeholder: "PMID:32445440 / 10.1056/NEJMoa2007764"
+    validations:
+      required: true
+
+  - type: input
+    id: amendment_date
+    attributes:
+      label: Documented Pre-Unblinding Amendment / SAP Finalization Date (YYYY-MM-DD)
+      description: Date the endpoint update was finalized prior to unblinding or primary database lock.
+      placeholder: "2020-04-02"
+    validations:
+      required: true
+
+  - type: input
+    id: completion_or_unblinding_date
+    attributes:
+      label: Trial Unblinding or Primary Completion Date (YYYY-MM-DD)
+      description: Official primary completion or DSMB unblinding date demonstrating the amendment occurred prior to unblinding.
+      placeholder: "2020-04-27"
+    validations:
+      required: true
+
+  - type: input
+    id: verifiable_source_url
+    attributes:
+      label: Public Verifiable Source URL
+      description: Direct link to the public ClinicalTrials.gov archive version, PMC supplementary SAP PDF, or FDA/EMA clinical review document.
+      placeholder: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262788/"
+    validations:
+      required: true
+
+  - type: textarea
+    id: verbatim_citation
+    attributes:
+      label: Verbatim Quote From SAP / Methods Section
+      description: Paste the exact verbatim sentence documenting the pre-unblinding endpoint update (must match source text byte-for-byte under T1).
+    validations:
+      required: true

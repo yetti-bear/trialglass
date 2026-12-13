@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trialglass"
+version = "2.0.0"
+description = "TrialGlass v2.0.0: 2017-2026 U.S. Federal Randomized Trial Census — Longitudinal Outcome-Switching & Deterministic Integer Serious-Adverse-Event Audit Protocol"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Jordan R.D. Yettick" }
+]
+keywords = [
+  "clinical-trials",
+  "outcome-switching",
+  "serious-adverse-events",
+  "consort",
+  "clinicaltrials-gov",
+  "aact",
+  "research-integrity",
+  "open-science",
+]
+dependencies = [
+  "brotli>=1.1.0",
+  "httpx>=0.27.0",
+  "pillow>=10.0.0",
+  "pypdf>=4.0.0",
+  "reportlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "playwright>=1.45.0",
+]
+cloud = [
+  "google-genai>=1.0.0",
+  "google-cloud-bigquery>=3.25.0",
+  "google-cloud-storage>=2.18.0",
+  "python-dotenv>=1.0.1",
+]
+
+[project.urls]
+Homepage = "https://trialglass.org"
+Repository = "https://github.com/yetti-bear/trialglass"
+Issues = "https://github.com/yetti-bear/trialglass/issues"
+Privacy = "https://trialglass.org/privacy"
+
+[tool.setuptools.packages.find]
+include = ["trialglass*"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "trialglass/pipeline/tests",
+  "trialglass/web/tests",
+]

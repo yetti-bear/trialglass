@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrialGlass — Privacy Policy &amp; Static Zero-Origin Architecture</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #175cd3;
+        --border: #cbd5e1;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      header {
+        background: #0f2942;
+        color: #ffffff;
+        padding: 20px 24px;
+      }
+      header .inner, main {
+        max-width: 840px;
+        margin: 0 auto;
+      }
+      header a {
+        color: #93c5fd;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      main {
+        padding: 28px 24px 56px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px 32px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.75rem;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin-top: 1.6rem;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 6px;
+      }
+      code {
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <strong>TrialGlass&trade;</strong> &mdash; Global Clinical-Trial Outcome &amp; Safety Observatory
+        &bull; <a href="/">Return to Observatory</a>
+        &bull; <a href="https://github.com/yetti-bear/trialglass" rel="noopener noreferrer">Open-Source Repository</a>
+      </div>
+    </header>
+    <main>
+      <article class="card">
+        <h1>Privacy Policy &amp; Zero-Referer Subpoena-Empty Architecture (<code>v2.0.0</code>)</h1>
+        <p class="meta">
+          <strong>Effective Date:</strong> December 10, 2026 (Updated December 13, 2026 for <code>v2.0.0</code>)<br />
+          <strong>Applies To:</strong> <code>TrialGlass&trade;</code> Web Observatory (<code>https://trialglass.org</code>) and
+          <code>TrialGlass&trade;</code> Chrome (<code>v121+</code>) &amp; Firefox (<code>v140+</code>) Manifest V3 WebExtension (<code>v2.0.0</code>).<br />
+          <strong>Operator &amp; Privacy Contact:</strong> Jordan R.D. Yettick (<code><!--email_off-->jordan&#64;yettibear&#46;com<!--/email_off--></code>)
+        </p>
+
+        <h2>1. Zero Application Accounts, Cookies, or Search-Query Databases</h2>
+        <p>
+          <code>TrialGlass</code> operates <strong>zero user accounts, zero application cookies, zero first-party analytics beacons, and zero backend application servers or query databases</strong>:
+        </p>
+        <ul>
+          <li>
+            <strong>12-Bit Prefix-Bucketed Static Shard Lookups:</strong> When the web observatory looks up a published clinical trial
+            (<code>PMID</code>, <code>PMCID</code>, <code>DOI</code>, <code>NCT</code> ID, or drug name), your browser computes a 12-bit
+            <code>SHA-256</code> prefix locally (<code>sha256(key)[0:3]</code>) and fetches a static pre-built Brotli shard
+            (<code>/pub_shard/{000..fff}.json.br?e=&lt;dataset_epoch&gt;</code>, padded to <code>4,096</code>-byte uncompressed JSON tiers; note that compressed
+            <code>.json.br</code> wire sizes remain variable) containing multiple unrelated study records sharing that 3-hex prefix. Your exact queried identifier
+            is filtered strictly in browser memory using local URL hash fragments (<code>#q=...</code>) that are never transmitted in HTTP requests.
+            Public <code>/pub_shard/</code> buckets are cached locally in your browser's <code>IndexedDB</code> and Service Worker
+            <code>CacheStorage</code> (scoped to the active <code>dataset_epoch</code>) solely for offline access; peer-review <code>/reg_shard/</code>
+            buckets remain exclusively in volatile browser RAM (zero <code>IndexedDB</code> or <code>CacheStorage</code> persistence). Clearing browser site data removes cached public shards immediately.
+          </li>
+          <li>
+            <strong>Two-Phase W3C CSP Local Peer-Review PDF Processing:</strong> Manuscripts selected in the
+            Peer-Review PDF Tab are read strictly inside volatile browser RAM (zero <code>IndexedDB</code>/<code>localStorage</code>
+            persistence of manuscript files and zero network upload of PDF bytes). Before <code>PDF.js</code> parses manuscript pages,
+            <code>TrialGlass</code> injects a dynamic <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>
+            egress lock (<code>connect-src 'none'; worker-src 'none'; form-action 'none';</code>) into <code>&lt;head&gt;</code> and runs the dedicated
+            <code>PDF.js</code> Web Worker under its own HTTP <code>Content-Security-Policy: connect-src 'none'</code> header. Note that
+            <code>/reg_shard/{000..fff}.json.br</code> 12-bit prefix buckets hold a median of 2 census RCTs (some buckets hold 1 trial)
+            with variable compressed byte sizes; reviewers requiring zero CDN edge metadata should run a local clone on <code>127.0.0.1</code>.
+          </li>
+          <li>
+            <strong>Static CDN Edge &amp; Transport Header Disclosure (Cloudflare Pages):</strong> Static files on <code>https://trialglass.org</code> are delivered via
+            Cloudflare Pages CDN. As with any HTTPS connection, Cloudflare's edge network processes standard transient TCP/TLS transport metadata
+            (such as client IP address and requested static asset path) and emits default zone-level W3C <code>NEL</code> / <code>Report-To</code>
+            (<code>a.nel.cloudflare.com</code>) network-error transport headers outside page Content-Security-Policy and Service Worker control
+            (which instruct browsers to report transient connection failures—including client IP and failed request URL—to Cloudflare's
+            <code>a.nel.cloudflare.com</code> endpoint under Cloudflare's network privacy policy). <code>TrialGlass</code> maintains zero origin servers, disables Cloudflare Web Analytics RUM scripts
+            (<code>cloudflareinsights</code>), and stores zero application visitor logs. Users who require complete network isolation may clone the
+            open-source repository and run the static files locally on <code>127.0.0.1</code>.
+          </li>
+          <li>
+            <strong>Zero-Referer MV3 Extension Background Compact Index &amp; Local Extension Storage:</strong> The <code>v2.0.0</code>
+            Manifest V3 extension background worker downloads a single static public compact badge index (<code>/badge_index.json.br</code>,
+            ~480 KB Brotli / ~5.7 MB uncompressed) from <code>https://trialglass.org</code> with <code>referrerPolicy: "no-referrer"</code> and
+            <code>credentials: "omit"</code>—transmitting <strong>zero per-page network requests, zero <code>Origin</code> headers, and zero
+            <code>Referer</code> headers</strong> from visited journal or Wikipedia pages (content scripts never perform direct host-page fetches).
+            Across the 23 declared biomedical literature and registry domains (<code>PubMed</code>, <code>PMC</code>, <code>Europe PMC</code>,
+            <code>ClinicalTrials.gov</code>, <code>Wikipedia</code>, <code>Google Scholar</code>, <code>NEJM</code>, <code>The Lancet</code>,
+            <code>JAMA Network</code>, <code>BMJ</code>, <code>ACP Journals</code>, <code>Nature</code>, <code>Oxford Academic</code>,
+            <code>AHA Journals</code>, <code>ASCO</code>, <code>ScienceDirect</code>, <code>Wiley</code>, <code>Springer</code>,
+            <code>BioMed Central</code>, <code>PLOS</code>, <code>medRxiv</code>, and <code>bioRxiv</code>), the content script matches local DOM
+            citations in memory and mounts isolated closed Shadow DOM sibling badges linking via browser-local <code>#q=...</code> hash fragments.
+            <code>chrome.storage.local</code> / <code>browser.storage.local</code> stores only the cached public <code>/badge_index.json.br</code>
+            payload (<code>trialglassCachedBadgeIndexV2</code>, 24-hour TTL), and <code>storage.sync</code> is used solely if you explicitly configure
+            an optional custom HTTPS static mirror URL in <code>options.html</code>. Host permission is scoped strictly to
+            <code>https://trialglass.org/*</code> (Firefox AMO <code>data_collection_permissions.required = ["none"]</code>).
+          </li>
+        </ul>
+
+        <h2>2. Public Open-Science Data Sources</h2>
+        <p>
+          All displayed clinical-trial comparisons derive exclusively from public U.S. federal and academic records:
+          <code>ClinicalTrials.gov REST API v2</code>, <code>CTTI AACT</code> longitudinal snapshots,
+          <code>Oxford COMPare</code> (<code>PMC6375128</code>), <code>NIH NLM PubMed / PMC Open Access</code>, and <code>openFDA</code>.
+        </p>
+
+        <h2>3. Non-Device Educational Software Notice</h2>
+        <p>
+          <code>TrialGlass</code> is an open-source research and educational bibliography comparison tool that displays verbatim public
+          U.S. federal clinical-trial registry records alongside published biomedical literature. It is not intended for use in the
+          diagnosis of disease or other conditions, or in the cure, mitigation, treatment, or prevention of disease, and is not a
+          medical device under <code>21 U.S.C. &sect; 321(h)</code> and <code>21 U.S.C. &sect; 360j(o)(1)(E)</code>. Always consult a
+          qualified healthcare professional regarding medical questions or treatment decisions.
+        </p>
+
+        <footer>
+          Created &amp; Authored by <strong>Jordan R.D. Yettick</strong> (<code><!--email_off-->jordan&#64;yettibear&#46;com<!--/email_off--></code>) &bull;
+          Repository:
+          <a href="https://github.com/yetti-bear/trialglass" rel="noopener noreferrer">https://github.com/yetti-bear/trialglass</a>
+          &bull; Code License: <code>AGPL-3.0-only</code> (Commercial Dual-License Rights Reserved) &bull;
+          Dataset Compilation License: <code>CC-BY-NC-4.0</code> &bull; <code>TrialGlass&trade;</code>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

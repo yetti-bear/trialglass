@@ -1,0 +1,44 @@
+{
+  "upload_type": "dataset",
+  "publication_date": "2026-12-13",
+  "title": "TrialGlass 2017-2026 U.S. Federal Randomized Trial Census: Longitudinal Outcome-Switching and Deterministic Integer Serious-Adverse-Event Audit Across 8,294 Completed Clinical Trials",
+  "creators": [
+    {
+      "name": "Yettick, Jordan R.D.",
+      "affiliation": "TrialGlass Research Initiative",
+      "orcid": "0009-0006-9083-3314"
+    }
+  ],
+  "description": "Open, reproducible longitudinal clinical-trial transparency compilation dataset auditing 8,294 completed interventional randomized clinical trials (8,280 in the 2017-2026 U.S. Federal Census across 118 monthly CTTI AACT design_outcomes.txt archives; 12,017 linked trial-publication records: 5,430 full-text NIH NLM PMC Open-Access JATS XML articles and 6,587 verified NLM PubMed structured XML abstracts). Evaluated out-of-sample on a locked N=250 stratified census sample against a blinded gemini-3.8-flash COMPare-rubric LLM reference (70.0% precision, 53.2% recall) alongside the human-adjudicated N=49 Oxford COMPare development set (Goldacre et al., Trials 2019; 20:118, PMC6375128). CC-BY-NC-4.0 applies to compilation selection and structured annotations; U.S. federal ClinicalTrials.gov facts remain public domain (17 U.S.C. 105) and CC-BY/CC0 open-access sections plus <=300-char verbatim article quotes remain under their upstream licenses.",
+  "access_right": "open",
+  "license": "cc-by-nc-4.0",
+  "version": "2.0.0",
+  "keywords": [
+    "clinical trials",
+    "outcome switching",
+    "serious adverse events",
+    "CONSORT",
+    "ClinicalTrials.gov",
+    "CTTI AACT",
+    "COMPare",
+    "research integrity",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/yetti-bear/trialglass",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://trialglass.org",
+      "relation": "isCompiledBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1186/s13063-019-3173-2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "TrialGlass: Longitudinal Clinical-Trial Outcome-Switching and Serious-Adverse-Event Counter-Protocol (2017-2026 U.S. Federal Randomized Census)"
+message: "If you use TrialGlass software (AGPL-3.0-only) or the TrialGlass 2017-2026 Longitudinal Census compilation dataset (CC-BY-NC-4.0) in academic research, clinical education, peer review, or journalism, please cite this work as below."
+type: software
+authors:
+  - family-names: "Yettick"
+    given-names: "Jordan R.D."
+    email: "jordan@yettibear.com"
+    affiliation: "TrialGlass Research Initiative"
+    orcid: "https://orcid.org/0009-0006-9083-3314"
+version: "2.0.0"
+date-released: "2026-12-13"
+repository-code: "https://github.com/yetti-bear/trialglass"
+url: "https://trialglass.org"
+license: "AGPL-3.0-only"
+keywords:
+  - "clinical-trials"
+  - "outcome-switching"
+  - "serious-adverse-events"
+  - "CONSORT"
+  - "ClinicalTrials.gov"
+  - "CTTI-AACT"
+  - "COMPare"
+  - "research-integrity"
+  - "open-science"

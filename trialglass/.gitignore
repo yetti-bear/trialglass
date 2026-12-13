@@ -1,0 +1,9 @@
+# Generated 8,192-file Cloudflare Pages static deployment outputs
+# (Compiled deterministically in ~1.2s by `python -m trialglass.pipeline.run_pipeline`
+# and `python -m trialglass.pipeline.build_pages_dist`;
+# keeping generated shards out of Git prevents Windows 32KB CreateProcess `git add` arg-length overflow)
+public_shards/
+pages_dist/
+
+# Track release-packaged Chrome/Firefox Manifest V3 extension bundle inside trialglass/extension/
+!extension/*.zip

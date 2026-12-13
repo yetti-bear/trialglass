@@ -1,0 +1,24 @@
+# Normalize text line endings to LF across Windows & Linux so release archives & git hashes stay byte-deterministic
+* text=auto eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+# Treat vendored third-party ES module bundles as binary (`-text`) so checkout line endings never drift from upstream SHA-256
+trialglass/web/assets/*.mjs binary
+*.json text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.cff text eol=lf
+*.svg text eol=lf
+*.br binary
+*.gz binary
+*.zip binary
+*.png binary
+*.pdf binary
