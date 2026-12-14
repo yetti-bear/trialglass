@@ -9,7 +9,18 @@ authors:
     affiliation: "TrialGlass Research Initiative"
     orcid: "https://orcid.org/0009-0006-9083-3314"
 version: "2.0.0"
-date-released: "2026-12-13"
+doi: "10.5281/zenodo.25189180"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25189180"
+    description: "Zenodo v2.0.0 Software Release Archive (AGPL-3.0-only)"
+  - type: doi
+    value: "10.5281/zenodo.25189179"
+    description: "Zenodo Concept DOI for TrialGlass Software (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25184466"
+    description: "Zenodo v2.0.0 Longitudinal Census Compilation Dataset (CC-BY-NC-4.0)"
+date-released: "2026-12-14"
 repository-code: "https://github.com/yetti-bear/trialglass"
 url: "https://trialglass.org"
 license: "AGPL-3.0-only"

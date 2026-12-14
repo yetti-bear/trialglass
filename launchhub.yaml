@@ -24,8 +24,8 @@ stores:
 
 academic:
   enabled: true
-  zenodo_software_doi: null
-  zenodo_dataset_doi: null
+  zenodo_software_doi: "10.5281/zenodo.25189180"
+  zenodo_dataset_doi: "10.5281/zenodo.25184466"
   embargo_mode: two_wave_embargo_safe
 
 ip:
@@ -44,10 +44,10 @@ ip:
     enabled: true
     pre_public_release_block: true
     default_humanitarian_mode: defensive_pub
-    filing_status: unfiled
+    filing_status: defensive_published
     ppa_filing_date: null
     uspto_application_number: null
-    defensive_pub_doi: null
+    defensive_pub_doi: "10.5281/zenodo.25189180"
     prior_art_queries:
       - 'WebAssembly'
       - '"Content Security Policy"'
