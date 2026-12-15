@@ -1,56 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-label="Out-of-Sample LLM-Reference Agreement and Oxford COMPare Development Benchmark">
-  <rect width="1120" height="450" fill="#0b1220" rx="14"/>
-  <text x="45" y="46" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="700">Figure 2. Out-of-Sample Blinded LLM-Ref Agreement (N = 250) &amp; Human COMPare Dev Set (N = 49)</text>
-  <text x="45" y="73" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">95% Wilson Score Confidence Intervals | AST-verified 0 hardcoded NCT IDs &amp; 0 ground-truth reads in consort_5element_differ.py</text>
-  <text x="45" y="118" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">A. Locked Out-of-Sample Census Agreement With Blinded gemini-3.8-flash LLM Reference (N = 250, 0 COMPare Overlap)</text>
-  <text x="45" y="137" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">125 Full-Text PMC JATS + 125 PubMed XML primary reports vs blinded gemini-3.8-flash COMPare-rubric reference (TP=42, FP=18, TN=153, FN=37; Prec 95% CI 57.5-80.1%, Rec 95% CI 42.3-63.8%)</text>
-  <rect x="45" y="152" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="45" y="152" width="129" height="24" rx="5" fill="#10b981"/>
-  <text x="53" y="168" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Precision: 70.0%</text>
-  <rect x="249" y="152" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="249" y="152" width="98" height="24" rx="5" fill="#3b82f6"/>
-  <text x="257" y="168" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Recall: 53.2%</text>
-  <rect x="453" y="152" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="453" y="152" width="165" height="24" rx="5" fill="#8b5cf6"/>
-  <text x="461" y="168" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Specificity: 89.5%</text>
-  <rect x="657" y="152" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="657" y="152" width="111" height="24" rx="5" fill="#f59e0b"/>
-  <text x="665" y="168" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">F1 Score: 60.4%</text>
-  <rect x="861" y="152" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="861" y="152" width="144" height="24" rx="5" fill="#06b6d4"/>
-  <text x="869" y="168" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Accuracy: 78.0%</text>
-  <text x="45" y="228" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">B. Human-Adjudicated Oxford COMPare Dev Set — Tier 1 Archival Pre-Completion Baseline (N = 49, Excluded From Census)</text>
-  <text x="45" y="247" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">15 Open-Access JATS XML + 34 PubMed Structured XML Abstracts (compare_ground_truth stripped; 0 NCT overrides) (TP=7, FP=1, TN=37, FN=4; Prec 95% CI 52.9-97.8%, Rec 95% CI 35.4-84.8%)</text>
-  <rect x="45" y="262" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="45" y="262" width="161" height="24" rx="5" fill="#10b981"/>
-  <text x="53" y="278" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Precision: 87.5%</text>
-  <rect x="249" y="262" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="249" y="262" width="117" height="24" rx="5" fill="#3b82f6"/>
-  <text x="257" y="278" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Recall: 63.6%</text>
-  <rect x="453" y="262" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="453" y="262" width="179" height="24" rx="5" fill="#8b5cf6"/>
-  <text x="461" y="278" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Specificity: 97.4%</text>
-  <rect x="657" y="262" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="657" y="262" width="136" height="24" rx="5" fill="#f59e0b"/>
-  <text x="665" y="278" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">F1 Score: 73.7%</text>
-  <rect x="861" y="262" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="861" y="262" width="165" height="24" rx="5" fill="#06b6d4"/>
-  <text x="869" y="278" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Accuracy: 89.8%</text>
-  <text x="45" y="338" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">C. Human-Adjudicated Oxford COMPare Dev Set — Tier 2 Post-2022 Registry-Only Retrospective (N = 49)</text>
-  <text x="45" y="357" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Quantifies recall loss when 2015 trials were edited on ClinicalTrials.gov prior to post-2022 snapshots (TP=5, FP=4, TN=34, FN=6; Prec 95% CI 26.7-81.1%, Rec 95% CI 21.3-72.0%)</text>
-  <rect x="45" y="372" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="45" y="372" width="102" height="24" rx="5" fill="#10b981"/>
-  <text x="53" y="388" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Precision: 55.6%</text>
-  <rect x="249" y="372" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="249" y="372" width="84" height="24" rx="5" fill="#3b82f6"/>
-  <text x="257" y="388" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Recall: 45.5%</text>
-  <rect x="453" y="372" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="453" y="372" width="165" height="24" rx="5" fill="#8b5cf6"/>
-  <text x="461" y="388" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Specificity: 89.5%</text>
-  <rect x="657" y="372" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="657" y="372" width="92" height="24" rx="5" fill="#f59e0b"/>
-  <text x="665" y="388" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">F1 Score: 50.0%</text>
-  <rect x="861" y="372" width="184" height="24" rx="5" fill="#1e293b"/>
-  <rect x="861" y="372" width="146" height="24" rx="5" fill="#06b6d4"/>
-  <text x="869" y="388" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Accuracy: 79.6%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="eFigure 1. Agreement in Locked Census Sample and Human COMPare Benchmark">
+  <rect width="960" height="476" fill="#ffffff"/>
+  <text x="28" y="30" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">eFigure 1. Classifier Agreement With Blinded LLM Reference (N = 250) and Human COMPare Benchmark (N = 49)</text>
+  <text x="28" y="50" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="12">Proportions shown with 95% Wilson score confidence intervals; N = 232 excludes 18 non-evaluable interim/retrospective/no-archive pairs</text>
+  <text x="28" y="78" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700">A. Locked Census Sample vs Blinded LLM Reference — Headline RED-Only Definition (Scored N = 232; kappa = 0.43)</text>
+  <text x="28" y="96" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="11.8">Undeclared primary discrepancy flag only (TP=37, FP=16, TN=142, FN=37; Prec 95% CI 56.5-80.5%, Sens 95% CI 38.9-61.1%)</text>
+  <text x="28" y="120" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Precision: 69.8%</text>
+  <rect x="28" y="126" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="28" y="126" width="147" height="16" rx="3" fill="#0f766e"/>
+  <text x="256" y="120" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Sensitivity: 50.0%</text>
+  <rect x="256" y="126" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="256" y="126" width="105" height="16" rx="3" fill="#1d4ed8"/>
+  <text x="484" y="120" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Specificity: 89.9%</text>
+  <rect x="484" y="126" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="484" y="126" width="189" height="16" rx="3" fill="#4338ca"/>
+  <text x="712" y="120" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Agreement: 77.2%</text>
+  <rect x="712" y="126" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="712" y="126" width="162" height="16" rx="3" fill="#334155"/>
+  <text x="28" y="182" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700">B. Locked Census Sample vs Blinded LLM Reference — Combined RED + Pre-Completion Amendment (Scored N = 232; kappa = 0.48)</text>
+  <text x="28" y="200" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="11.8">Any difference from earliest archived baseline (TP=42, FP=18, TN=140, FN=32; Prec 95% CI 57.5-80.1%, Sens 95% CI 45.4-67.4%)</text>
+  <text x="28" y="224" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Precision: 70.0%</text>
+  <rect x="28" y="230" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="28" y="230" width="147" height="16" rx="3" fill="#0f766e"/>
+  <text x="256" y="224" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Sensitivity: 56.8%</text>
+  <rect x="256" y="230" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="256" y="230" width="119" height="16" rx="3" fill="#1d4ed8"/>
+  <text x="484" y="224" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Specificity: 88.6%</text>
+  <rect x="484" y="230" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="484" y="230" width="186" height="16" rx="3" fill="#4338ca"/>
+  <text x="712" y="224" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Agreement: 78.4%</text>
+  <rect x="712" y="230" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="712" y="230" width="165" height="16" rx="3" fill="#334155"/>
+  <text x="28" y="286" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700">C. Human-Adjudicated Oxford COMPare Benchmark — Tier 1 Archival Baseline (N = 49 as-run; Prec 100.0% on N = 48)</text>
+  <text x="28" y="304" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="11.8">15 open-access full-text JATS + 34 PubMed abstracts (TP=7, FP=1, TN=37, FN=4; Prec 95% CI 52.9-97.8%, Sens 95% CI 35.4-84.8%)</text>
+  <text x="28" y="328" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Precision: 87.5%</text>
+  <rect x="28" y="334" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="28" y="334" width="184" height="16" rx="3" fill="#0f766e"/>
+  <text x="256" y="328" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Sensitivity: 63.6%</text>
+  <rect x="256" y="334" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="256" y="334" width="134" height="16" rx="3" fill="#1d4ed8"/>
+  <text x="484" y="328" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Specificity: 97.4%</text>
+  <rect x="484" y="334" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="484" y="334" width="204" height="16" rx="3" fill="#4338ca"/>
+  <text x="712" y="328" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Agreement: 89.8%</text>
+  <rect x="712" y="334" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="712" y="334" width="189" height="16" rx="3" fill="#334155"/>
+  <text x="28" y="390" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700">D. Human-Adjudicated Oxford COMPare Benchmark — Tier 2 Post-2022 Registry-Only Snapshot (N = 49)</text>
+  <text x="28" y="408" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="11.8">Illustrates sensitivity loss when pre-completion baselines are unavailable (TP=5, FP=4, TN=34, FN=6; Prec 95% CI 26.7-81.1%, Sens 95% CI 21.3-72.0%)</text>
+  <text x="28" y="432" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Precision: 55.6%</text>
+  <rect x="28" y="438" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="28" y="438" width="117" height="16" rx="3" fill="#0f766e"/>
+  <text x="256" y="432" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Sensitivity: 45.5%</text>
+  <rect x="256" y="438" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="256" y="438" width="95" height="16" rx="3" fill="#1d4ed8"/>
+  <text x="484" y="432" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Specificity: 89.5%</text>
+  <rect x="484" y="438" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="484" y="438" width="188" height="16" rx="3" fill="#4338ca"/>
+  <text x="712" y="432" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Agreement: 79.6%</text>
+  <rect x="712" y="438" width="210" height="16" rx="3" fill="#e2e8f0"/>
+  <rect x="712" y="438" width="167" height="16" rx="3" fill="#334155"/>
 </svg>

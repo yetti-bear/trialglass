@@ -1,78 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="TrialGlass v2.0.0 Longitudinal Census Architecture and Air-Gapped Delivery">
-  <rect width="1120" height="520" fill="#0b1220" rx="14"/>
-  <text x="40" y="46" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">Figure 1. TrialGlass v2.0.0 Longitudinal 118-Month AACT Architecture &amp; Zero-Server Air-Gapped Delivery</text>
-  <text x="40" y="74" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">2017-2026 Federal Census: 8,280 Census RCTs (8,294 Total Indexed) | 12,017 Audited Publications | 48,068 Byte-Exact Quotes</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="eFigure 3. Longitudinal Registry-Archive Pipeline and Static Delivery Architecture">
+  <rect width="960" height="460" fill="#ffffff"/>
+  <text x="24" y="32" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">eFigure 3. Longitudinal Registry-Archive Screening Pipeline and Zero-Server Static Delivery</text>
+  <text x="24" y="54" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="12.5">2017-2026 Census: 8,280 trials (8,294 total indexed incl. dev set) | 12,017 records | 118 AACT archive snapshots</text>
 
-  <rect x="40" y="105" width="310" height="375" rx="10" fill="#131f35" stroke="#3b82f6" stroke-width="2"/>
-  <text x="60" y="136" fill="#60a5fa" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">1. Longitudinal Public Provenance</text>
+  <rect x="24" y="76" width="286" height="356" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="40" y="102" fill="#1e3a8a" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">1. Longitudinal Data Sources</text>
 
-  <rect x="58" y="154" width="274" height="74" rx="8" fill="#1e293b"/>
-  <text x="72" y="178" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CTTI AACT Monthly design_outcomes</text>
-  <text x="72" y="198" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">118 Monthly Snapshots (2017-01..2026-12)</text>
-  <text x="72" y="215" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">+ milestones.txt &amp; drop_withdrawals.txt</text>
+  <rect x="38" y="118" width="258" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="139" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">CTTI AACT design_outcomes</text>
+  <text x="48" y="157" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">118 snapshots (2017-01 to 2026-12)</text>
+  <text x="48" y="174" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">100 distinct earliest baseline dates</text>
 
-  <rect x="58" y="240" width="274" height="68" rx="8" fill="#1e293b"/>
-  <text x="72" y="264" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">ClinicalTrials.gov REST API v2</text>
-  <text x="72" y="284" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">8,294 Completed Randomized Trials</text>
-  <text x="72" y="300" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Posted resultsSection.adverseEventsModule</text>
+  <rect x="38" y="202" width="258" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="223" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">ClinicalTrials.gov REST API v2</text>
+  <text x="48" y="241" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Completed randomized trials + posted</text>
+  <text x="48" y="257" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">adverseEventsModule &amp; milestones</text>
 
-  <rect x="58" y="320" width="274" height="74" rx="8" fill="#1e293b"/>
-  <text x="72" y="344" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">NIH NLM PMC S3 Cleanroom &amp; PubMed</text>
-  <text x="72" y="364" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Tier A: 5,430 Full-Text JATS XML (S3 Meta)</text>
-  <text x="72" y="381" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Tier B: 6,587 PubMed XML (&lt;=300c Quotes)</text>
+  <rect x="38" y="282" width="258" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="303" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">NIH PMC S3 &amp; PubMed XML</text>
+  <text x="48" y="321" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Full-text OA JATS: 5,430 records</text>
+  <text x="48" y="338" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">PubMed abstracts: 6,587 (&lt;=300c quotes)</text>
 
-  <rect x="58" y="406" width="274" height="54" rx="8" fill="#1e293b"/>
-  <text x="72" y="429" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Prospective Pre-Completion Vault</text>
-  <text x="72" y="447" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Locks RECRUITING v_baseline pre-results</text>
+  <rect x="38" y="366" width="258" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="387" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">License &amp; Retraction Screen</text>
+  <text x="48" y="404" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">NIH S3 metadata cleanroom check</text>
 
-  <line x1="353" y1="292" x2="393" y2="292" stroke="#60a5fa" stroke-width="3"/>
-  <polygon points="393,285 407,292 393,299" fill="#60a5fa"/>
+  <line x1="312" y1="254" x2="332" y2="254" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="330,249 338,254 330,259" fill="#1d4ed8"/>
 
-  <rect x="410" y="105" width="315" height="375" rx="10" fill="#131f35" stroke="#10b981" stroke-width="2"/>
-  <text x="430" y="136" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">2. Hybrid Verification Engine</text>
+  <rect x="340" y="76" width="286" height="356" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="356" y="102" fill="#0f766e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">2. Extraction &amp; Matching Rules</text>
 
-  <rect x="428" y="156" width="279" height="74" rx="8" fill="#1e293b"/>
-  <text x="442" y="180" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Hungarian Bipartite 5-Element Differ</text>
-  <text x="442" y="200" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Permutation-invariant co-primary matching</text>
-  <text x="442" y="217" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">&amp; RETROSPECTIVELY_REGISTERED guard</text>
+  <rect x="354" y="118" width="258" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="364" y="139" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">5-Element Outcome Comparison</text>
+  <text x="364" y="157" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Zarin 2011 domain, measure, metric,</text>
+  <text x="364" y="174" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">aggregation, time; bipartite matching</text>
 
-  <rect x="428" y="242" width="279" height="70" rx="8" fill="#1e293b"/>
-  <text x="442" y="266" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">100% Integer SAE Auditor (0% LLM)</text>
-  <text x="442" y="286" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Period-1 STARTED overlap &amp; anomaly guards,</text>
-  <text x="442" y="302" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">typed ALL_CAUSE_SAE integer arm counts</text>
+  <rect x="354" y="202" width="258" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="364" y="223" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">Deterministic Integer SAE Sums</text>
+  <text x="364" y="241" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Excludes 1,363 overlapping/anomalous</text>
+  <text x="364" y="257" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">safety tables; zero LLM arithmetic</text>
 
-  <rect x="428" y="324" width="279" height="70" rx="8" fill="#1e293b"/>
-  <text x="442" y="348" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">T1 Byte-Exact Substring Gate (&gt;=25c)</text>
-  <text x="442" y="368" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">48,068/48,068 quotes SHA-256 verified</text>
-  <text x="442" y="384" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">against raw source docs (0% hallucination)</text>
+  <rect x="354" y="282" width="258" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="364" y="303" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">Exact Substring Quote Check</text>
+  <text x="364" y="321" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Publication quotes (&gt;=25 chars) verified</text>
+  <text x="364" y="338" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">verbatim against source text</text>
 
-  <rect x="428" y="406" width="279" height="54" rx="8" fill="#1e293b"/>
-  <text x="442" y="429" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Locked N=250 LLM-Ref &amp; COMPare-49</text>
-  <text x="442" y="447" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">95% Wilson Score CIs | T5 Fair-Report Lint</text>
+  <rect x="354" y="366" width="258" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="364" y="387" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">Reference Agreement Checks</text>
+  <text x="364" y="404" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Locked N=250 sample &amp; COMPare N=49</text>
 
-  <line x1="728" y1="292" x2="768" y2="292" stroke="#34d399" stroke-width="3"/>
-  <polygon points="768,285 782,292 768,299" fill="#34d399"/>
+  <line x1="628" y1="254" x2="648" y2="254" stroke="#0f766e" stroke-width="2"/>
+  <polygon points="646,249 654,254 646,259" fill="#0f766e"/>
 
-  <rect x="785" y="105" width="295" height="375" rx="10" fill="#131f35" stroke="#f59e0b" stroke-width="2"/>
-  <text x="805" y="136" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">3. Zero-Server Static Delivery</text>
+  <rect x="656" y="76" width="280" height="356" rx="8" fill="#f8fafc" stroke="#b45309" stroke-width="1.6"/>
+  <text x="672" y="102" fill="#92400e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">3. Static Public Observatory</text>
 
-  <rect x="803" y="156" width="259" height="86" rx="8" fill="#1e293b"/>
-  <text x="817" y="180" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">8,192 4 KiB-Padded Brotli Shards</text>
-  <text x="817" y="200" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">4,096 /pub_shard/ + 4,096 /reg_shard/</text>
-  <text x="817" y="217" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">+ /badge_index.json.br compact index</text>
-  <text x="817" y="233" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Content-hashed assets ($0/mo static CDN)</text>
+  <rect x="670" y="118" width="252" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="680" y="139" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">8,192 Prefix-Bucketed Shards</text>
+  <text x="680" y="157" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">4,096 /pub_shard/ + 4,096 /reg_shard/</text>
+  <text x="680" y="174" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">4 KiB-padded JSON + Brotli static files</text>
 
-  <rect x="803" y="254" width="259" height="72" rx="8" fill="#1e293b"/>
-  <text x="817" y="278" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">6th-Grade Patient View + PDF</text>
-  <text x="817" y="298" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Traffic-light cards &amp; byte-valid 1-page</text>
-  <text x="817" y="314" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Questions for My Doctor PDF</text>
+  <rect x="670" y="202" width="252" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="680" y="223" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">Side-by-Side Reader Cards</text>
+  <text x="680" y="241" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Verbatim registry vs article quotes</text>
+  <text x="680" y="257" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">&amp; plain-language summary sheet</text>
 
-  <rect x="803" y="338" width="259" height="68" rx="8" fill="#1e293b"/>
-  <text x="817" y="361" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Two-Phase CSP + Worker Air-Gap</text>
-  <text x="817" y="380" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document + Worker connect-src 'none'</text>
-  <text x="817" y="396" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">BT..ET stream scan + &lt;1.8 GB WebGPU</text>
+  <rect x="670" y="282" width="252" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="680" y="303" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">Local Peer-Review PDF Mode</text>
+  <text x="680" y="321" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Two-phase CSP + Worker connect-src</text>
+  <text x="680" y="338" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">'none' local browser comparison</text>
 
-  <rect x="803" y="416" width="259" height="46" rx="8" fill="#1e293b"/>
-  <text x="817" y="438" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">MV3 Background Worker (&lt;15 ms)</text>
-  <text x="817" y="454" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">0 Host-Page Origin/Referer Headers</text>
+  <rect x="670" y="366" width="252" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="680" y="387" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700">MV3 Browser Extension</text>
+  <text x="680" y="404" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11.5">23 hosts via cached /badge_index.json.br</text>
 </svg>
