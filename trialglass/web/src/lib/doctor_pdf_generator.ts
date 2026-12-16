@@ -151,7 +151,7 @@ export function generateDoctorQuestionPdfBytes(card: PubAuditCard): Uint8Array {
     `Published Article (PMID:${card.pmid}): Abstract includes numeric SAE total = ${pub.abstract_has_numeric_sae_count ? "Yes" : "No"}; Parsed article SAE count = ${pub.reported_sae_total ?? "Not tabulated as single total"} (Observation window: ${capChars(pub.time_frame, 110)}).`,
   );
 
-  writeHeading("3. Three Calm Questions for Today's Appointment");
+  writeHeading("3. Questions to Discuss With Your Doctor");
   for (const q of card.patient_view_6th_grade.questions_for_doctor) {
     writeBodyParagraph(capChars(q, 520), 94, "/F1", 8.5, 10.6);
   }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
 import struct
 from typing import Dict, Tuple
 import zipfile
@@ -24,6 +25,7 @@ from trialglass.pipeline.consort_5element_differ import lint_defamation_banlist
 EXTENSION_DIR = Path(__file__).resolve().parent
 EXPECTED_EXTENSION_VERSION = "2.0.0"
 ZIP_OUTPUT_PATH = EXTENSION_DIR / f"trialglass-mv3-v{EXPECTED_EXTENSION_VERSION}.zip"
+UNPACKED_DIST_DIR = EXTENSION_DIR / "dist_unpacked"
 
 PACKAGED_RELATIVE_FILES = (
     "manifest.json",
@@ -187,9 +189,25 @@ def package_mv3_release_zip(ext_dir: Path = EXTENSION_DIR, out_zip: Path = ZIP_O
             zinfo.external_attr = 0o644 << 16
             zf.writestr(zinfo, data)
 
+    # Also emit a clean unpacked folder (`dist_unpacked/`) with ONLY the 8 WebExtension assets (zero `__init__.py` or `.ts` files)
+    # so Chrome `chrome://extensions` -> `Load unpacked` never triggers the "_" reserved-filename error.
+    unpacked_dir = ext_dir / "dist_unpacked"
+    if unpacked_dir.exists():
+        shutil.rmtree(unpacked_dir)
+    unpacked_dir.mkdir(parents=True, exist_ok=True)
+    for rel in PACKAGED_RELATIVE_FILES:
+        src_path = ext_dir / rel
+        dst_path = unpacked_dir / rel
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        if src_path.suffix.lower() in (".json", ".js", ".html", ".css"):
+            dst_path.write_bytes(src_path.read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8"))
+        else:
+            dst_path.write_bytes(src_path.read_bytes())
+
     return {
         "zip_path": str(out_zip),
         "zip_size_bytes": out_zip.stat().st_size,
+        "unpacked_dir": str(unpacked_dir),
         "version": manifest["version"],
         "name_length": len(name),
         "description_length": len(desc),

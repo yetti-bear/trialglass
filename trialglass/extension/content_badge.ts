@@ -14,6 +14,9 @@
 
 export const DEFAULT_SHARD_ORIGIN = "https://trialglass.org";
 export const SHARD_ORIGIN_STORAGE_KEY = "trialglassShardOrigin";
+export const AUDIENCE_MODE_STORAGE_KEY = "trialglassAudienceMode";
+
+export type ExtensionAudienceMode = "patient" | "clinician";
 
 export interface CompactBadgeEntry {
   pmid: string;
@@ -38,36 +41,213 @@ const SHADOW_BADGE_CSS = `
     vertical-align: middle;
     margin-left: 6px;
     line-height: 1.3;
+    position: relative;
   }
   .tg-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 2px 8px;
+    gap: 0;
+    padding: 0;
     border-radius: 999px;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     font-size: 11.5px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.3;
     text-decoration: none !important;
-    border: 1px solid;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #101828 !important;
     cursor: pointer;
     box-sizing: border-box;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+    transition: box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .tg-badge:hover {
+    border-color: #155eef;
+    box-shadow: 0 2px 6px rgba(21, 94, 239, 0.14);
+  }
+  .tg-brand-cap {
+    background: #0c233c;
+    color: #ffffff;
+    padding: 2px 7px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .tg-sig-goal {
+    padding: 2px 7px;
+    border-right: 1px solid rgba(16, 24, 40, 0.12);
+  }
+  .tg-sig-sae {
+    padding: 2px 8px 2px 6px;
+    color: #344054;
+    font-weight: 600;
+    background: #f8fafc;
+  }
+  .tg-tone-red {
+    background: #fef3f2;
+    color: #912018;
+  }
+  .tg-tone-yellow {
+    background: #fffaeb;
+    color: #7a2e0e;
+  }
+  .tg-tone-green {
+    background: #ecfdf3;
+    color: #065f46;
   }
   .tg-red {
-    background: #fef3f2;
-    color: #912018 !important;
     border-color: #f04438;
   }
   .tg-yellow {
-    background: #fffaeb;
-    color: #7a2e0e !important;
     border-color: #f79009;
   }
   .tg-green {
-    background: #ecfdf3;
-    color: #05603a !important;
     border-color: #12b76a;
+  }
+
+  /* On-Page Closed-Shadow Mini Facts Box Popover */
+  .tg-popover {
+    position: fixed;
+    z-index: 2147483640;
+    width: 364px;
+    max-width: calc(100vw - 24px);
+    background: #ffffff;
+    color: #101828;
+    border: 2px solid #1d2939;
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: left;
+    font-weight: 400;
+    overflow: hidden;
+  }
+  .tg-popover[hidden] {
+    display: none !important;
+  }
+  .tg-pop-head {
+    background: #fbfaf7;
+    border-bottom: 2px solid #1d2939;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tg-pop-stamp {
+    background: #1d2939;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .tg-pop-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tg-mode-group {
+    display: inline-flex;
+    background: #e2e8f0;
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .tg-mode-pill {
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tg-mode-pill.active {
+    background: #0c233c;
+    color: #ffffff;
+  }
+  .tg-close-btn {
+    border: none;
+    background: transparent;
+    color: #475467;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 1px 5px;
+    line-height: 1;
+  }
+  .tg-pop-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tg-pop-idrow {
+    font-size: 11px;
+    color: #475467;
+    font-weight: 600;
+  }
+  .tg-pop-card {
+    border: 1px solid #d5d9e2;
+    border-left-width: 4px;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .tg-rail-green { border-left-color: #079455; }
+  .tg-rail-yellow { border-left-color: #dc6803; }
+  .tg-rail-red { border-left-color: #d92d20; }
+  .tg-pop-kicker {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475467;
+    margin-bottom: 2px;
+  }
+  .tg-pop-text {
+    font-size: 12px;
+    color: #101828;
+    font-weight: 600;
+  }
+  .tg-pop-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #1e293b;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .tg-pop-foot {
+    padding: 8px 12px 10px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tg-pop-note {
+    font-size: 10.5px;
+    color: #64748b;
+  }
+  .tg-pop-cta {
+    display: block;
+    text-align: center;
+    background: #155eef;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .tg-pop-cta:hover {
+    background: #004eeb;
   }
 `;
 
@@ -489,11 +669,47 @@ async function queryPrivilegedBackgroundOnly(
   return { shardOrigin: fallbackOrigin, matches: {} };
 }
 
+let activeOpenPopoverClose: (() => void) | null = null;
+
+function formatPillGoalSegment(status: string): { text: string; tone: "green" | "yellow" | "red" } {
+  switch (status) {
+    case "CONSISTENT_PRE_REGISTERED":
+      return { text: "✓ Goal Matches", tone: "green" };
+    case "AMENDED_PRE_COMPLETION":
+      return { text: "▲ Updated Early", tone: "yellow" };
+    case "PRIMARY_ENDPOINT_DIFFERS_FROM_BASELINE":
+      return { text: "● Goal Differs", tone: "red" };
+    case "SECONDARY_SUBSTUDY_SCOPE":
+      return { text: "Sub-Study", tone: "yellow" };
+    case "NO_ARCHIVED_PRE_COMPLETION_BASELINE":
+      return { text: "▲ Post-Cutoff Reg.", tone: "yellow" };
+    default:
+      return { text: "Registry Check", tone: "yellow" };
+  }
+}
+
+function formatPillSaeSegment(entry: CompactBadgeEntry): string {
+  if (entry.sae_status === "NO_POSTED_REGISTRY_SAES") {
+    return "No Safety Table";
+  }
+  return `${Number(entry.reg_sae || 0).toLocaleString()} Registry SAEs`;
+}
+
+async function resolveDefaultAudienceMode(): Promise<ExtensionAudienceMode> {
+  const storage = getWebExtStorageArea();
+  if (storage) {
+    const stored = await storage.get([AUDIENCE_MODE_STORAGE_KEY]);
+    if (stored[AUDIENCE_MODE_STORAGE_KEY] === "clinician") return "clinician";
+  }
+  return "patient";
+}
+
 function mountShadowBadge(
   anchorElement: Element,
   entry: CompactBadgeEntry,
   renderElapsedMs: number,
   baseUrl: string,
+  defaultAudienceMode: ExtensionAudienceMode = "patient",
 ): void {
   const host = document.createElement("span");
   host.className = "trialglass-inline-badge trialglass-badge-host";
@@ -507,22 +723,265 @@ function mountShadowBadge(
 
   const badge = document.createElement("a");
   const level = entry.overall_badge.toLowerCase();
+  const goalSeg = formatPillGoalSegment(entry.outcome_status);
+  const saeSegText = formatPillSaeSegment(entry);
+
+  const buildTargetHref = (mode: ExtensionAudienceMode): string =>
+    `${baseUrl}/#q=PMID:${encodeURIComponent(entry.pmid)}${mode === "clinician" ? "&mode=clinician" : ""}`;
+
   badge.className = `tg-badge tg-${level}`;
   badge.setAttribute("data-testid", "trialglass-extension-badge");
   badge.setAttribute("data-nct-id", entry.nct_id);
   badge.setAttribute("data-pmid", entry.pmid);
   badge.setAttribute("data-badge-level", entry.overall_badge);
   badge.setAttribute("data-trialglass-render-ms", renderElapsedMs.toFixed(2));
-  badge.href = `${baseUrl}/#q=PMID:${encodeURIComponent(entry.pmid)}`;
+  badge.href = buildTargetHref(defaultAudienceMode);
   badge.target = "_blank";
   badge.rel = "noopener noreferrer";
+  badge.setAttribute("aria-expanded", "false");
 
-  const dot = entry.overall_badge === "RED" ? "●" : entry.overall_badge === "YELLOW" ? "▲" : "✓";
-  badge.textContent = `${dot} TrialGlass ${entry.overall_badge}: ${entry.nct_id} (${entry.outcome_status} | Reg SAEs: ${entry.reg_sae}, Deaths: ${entry.reg_deaths})`;
-  badge.title = `${entry.outcome_headline} | ${entry.safety_headline} (Educational public-record display; not medical advice)`;
+  const brandSpan = document.createElement("span");
+  brandSpan.className = "tg-brand-cap";
+  brandSpan.textContent = "TrialGlass";
+
+  const goalSpan = document.createElement("span");
+  goalSpan.className = `tg-sig-goal tg-tone-${goalSeg.tone}`;
+  goalSpan.textContent = goalSeg.text;
+
+  const saeSpan = document.createElement("span");
+  saeSpan.className = "tg-sig-sae";
+  saeSpan.textContent = saeSegText;
+
+  badge.appendChild(brandSpan);
+  badge.appendChild(goalSpan);
+  badge.appendChild(saeSpan);
+  badge.title = `${entry.outcome_headline} | ${entry.safety_headline} — Click to preview Clinical Study Facts`;
+
+  // Closed-Shadow On-Page Mini Facts Box Popover
+  const popover = document.createElement("div");
+  popover.className = "tg-popover";
+  popover.setAttribute("data-testid", "trialglass-extension-popover");
+  popover.setAttribute("role", "dialog");
+  popover.setAttribute("aria-label", `TrialGlass Study Facts preview for ${entry.nct_id}`);
+  popover.hidden = true;
+
+  let popoverMode: ExtensionAudienceMode = defaultAudienceMode;
+
+  const renderPopoverContents = () => {
+    popover.replaceChildren();
+
+    const head = document.createElement("div");
+    head.className = "tg-pop-head";
+
+    const stamp = document.createElement("span");
+    stamp.className = "tg-pop-stamp";
+    stamp.textContent = "Clinical Study Facts";
+
+    const controls = document.createElement("div");
+    controls.className = "tg-pop-controls";
+
+    const modeGroup = document.createElement("div");
+    modeGroup.className = "tg-mode-group";
+
+    const btnPatient = document.createElement("button");
+    btnPatient.type = "button";
+    btnPatient.setAttribute("data-testid", "tg-popover-mode-patient");
+    btnPatient.className = popoverMode === "patient" ? "tg-mode-pill active" : "tg-mode-pill";
+    btnPatient.textContent = "Patient";
+    btnPatient.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      popoverMode = "patient";
+      renderPopoverContents();
+    });
+
+    const btnClinician = document.createElement("button");
+    btnClinician.type = "button";
+    btnClinician.setAttribute("data-testid", "tg-popover-mode-clinician");
+    btnClinician.className = popoverMode === "clinician" ? "tg-mode-pill active" : "tg-mode-pill";
+    btnClinician.textContent = "Clinician";
+    btnClinician.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      popoverMode = "clinician";
+      renderPopoverContents();
+    });
+
+    modeGroup.appendChild(btnPatient);
+    modeGroup.appendChild(btnClinician);
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "tg-close-btn";
+    closeBtn.setAttribute("data-testid", "tg-popover-close");
+    closeBtn.setAttribute("aria-label", "Close preview");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      closePopover();
+    });
+
+    controls.appendChild(modeGroup);
+    controls.appendChild(closeBtn);
+    head.appendChild(stamp);
+    head.appendChild(controls);
+
+    const body = document.createElement("div");
+    body.className = "tg-pop-body";
+
+    const idRow = document.createElement("div");
+    idRow.className = "tg-pop-idrow";
+    idRow.textContent = `U.S. Registry: ${entry.nct_id} • PubMed: PMID:${entry.pmid}`;
+    body.appendChild(idRow);
+
+    const goalCard = document.createElement("div");
+    goalCard.className = `tg-pop-card tg-rail-${goalSeg.tone}`;
+    const gk = document.createElement("div");
+    gk.className = "tg-pop-kicker";
+    gk.textContent = popoverMode === "clinician" ? "1. Zarin / CONSORT Primary Outcome Screen" : "1. Main Study Goal Check";
+    const gt = document.createElement("div");
+    gt.className = "tg-pop-text";
+    gt.textContent = entry.outcome_headline || goalSeg.text;
+    goalCard.appendChild(gk);
+    goalCard.appendChild(gt);
+    if (popoverMode === "clinician") {
+      const gc = document.createElement("div");
+      gc.style.marginTop = "4px";
+      const codeEl = document.createElement("span");
+      codeEl.className = "tg-pop-code";
+      codeEl.textContent = entry.outcome_status;
+      gc.appendChild(codeEl);
+      goalCard.appendChild(gc);
+    }
+    body.appendChild(goalCard);
+
+    const saeTone = entry.sae_status === "CONSISTENT_SAE_REPORTING" ? "green" : "yellow";
+    const saeCard = document.createElement("div");
+    saeCard.className = `tg-pop-card tg-rail-${saeTone}`;
+    const sk = document.createElement("div");
+    sk.className = "tg-pop-kicker";
+    sk.textContent = popoverMode === "clinician"
+      ? "2. Federal AdverseEventsModule Integer Counts"
+      : "2. Official U.S. Federal Safety Table";
+    const st = document.createElement("div");
+    st.className = "tg-pop-text";
+    st.textContent = entry.sae_status === "NO_POSTED_REGISTRY_SAES"
+      ? "No numeric Serious Adverse Event table posted on ClinicalTrials.gov."
+      : `${Number(entry.reg_sae || 0).toLocaleString()} participants with Serious Adverse Events • ${Number(entry.reg_deaths || 0).toLocaleString()} all-cause deaths recorded.`;
+    saeCard.appendChild(sk);
+    saeCard.appendChild(st);
+    if (popoverMode === "clinician") {
+      const sc = document.createElement("div");
+      sc.style.marginTop = "4px";
+      const codeEl = document.createElement("span");
+      codeEl.className = "tg-pop-code";
+      codeEl.textContent = entry.sae_status;
+      sc.appendChild(codeEl);
+      saeCard.appendChild(sc);
+    } else if (entry.safety_headline) {
+      const sh = document.createElement("div");
+      sh.style.marginTop = "3px";
+      sh.style.fontSize = "11.5px";
+      sh.style.color = "#475467";
+      sh.textContent = entry.safety_headline;
+      saeCard.appendChild(sh);
+    }
+    body.appendChild(saeCard);
+
+    const foot = document.createElement("div");
+    foot.className = "tg-pop-foot";
+    const note = document.createElement("div");
+    note.className = "tg-pop-note";
+    note.textContent = "Automated public-record comparison; differences may reflect documented protocol updates. Not medical advice.";
+
+    const cta = document.createElement("a");
+    cta.className = "tg-pop-cta";
+    cta.setAttribute("data-testid", "tg-popover-open-full");
+    cta.href = buildTargetHref(popoverMode);
+    cta.target = "_blank";
+    cta.rel = "noopener noreferrer";
+    cta.textContent = popoverMode === "clinician"
+      ? "Open 5-Element Proof & Timeline on TrialGlass.org →"
+      : "Open Full Study Facts & Doctor PDF on TrialGlass.org →";
+
+    foot.appendChild(note);
+    foot.appendChild(cta);
+
+    popover.appendChild(head);
+    popover.appendChild(body);
+    popover.appendChild(foot);
+  };
+
+  const positionPopover = () => {
+    const rect = badge.getBoundingClientRect();
+    const popWidth = Math.min(364, Math.max(260, globalThis.innerWidth - 24));
+    let left = rect.left;
+    if (left + popWidth > globalThis.innerWidth - 12) {
+      left = Math.max(12, globalThis.innerWidth - popWidth - 12);
+    }
+    let top = rect.bottom + 6;
+    if (top + 280 > globalThis.innerHeight && rect.top > 290) {
+      top = Math.max(12, rect.top - 275);
+    }
+    popover.style.left = `${Math.round(left)}px`;
+    popover.style.top = `${Math.round(top)}px`;
+  };
+
+  const onDocClickOutside = (ev: MouseEvent) => {
+    if (ev.target !== host) {
+      closePopover();
+    }
+  };
+
+  const onDocKeyDown = (ev: KeyboardEvent) => {
+    if (ev.key === "Escape") {
+      closePopover();
+    }
+  };
+
+  const closePopover = () => {
+    if (popover.hidden) return;
+    popover.hidden = true;
+    badge.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", onDocClickOutside);
+    document.removeEventListener("keydown", onDocKeyDown);
+    if (activeOpenPopoverClose === closePopover) {
+      activeOpenPopoverClose = null;
+    }
+  };
+
+  const openPopover = () => {
+    if (activeOpenPopoverClose && activeOpenPopoverClose !== closePopover) {
+      activeOpenPopoverClose();
+    }
+    renderPopoverContents();
+    popover.hidden = false;
+    positionPopover();
+    badge.setAttribute("aria-expanded", "true");
+    activeOpenPopoverClose = closePopover;
+    setTimeout(() => {
+      document.addEventListener("click", onDocClickOutside);
+      document.addEventListener("keydown", onDocKeyDown);
+    }, 0);
+  };
+
+  badge.addEventListener("click", (ev: MouseEvent) => {
+    if (ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (popover.hidden) {
+        openPopover();
+      } else {
+        closePopover();
+      }
+    }
+  });
+
+  popover.addEventListener("click", (ev: MouseEvent) => {
+    ev.stopPropagation();
+  });
 
   shadow.appendChild(styleEl);
   shadow.appendChild(badge);
+  shadow.appendChild(popover);
 
   anchorElement.setAttribute("data-trialglass-badged", "1");
   // Place sibling container outside `<h1>`/`<h2>`/`<h3>` headings so article title copy & screen-reader headings stay clean (`M3`)
@@ -558,6 +1017,7 @@ export async function scanAndInjectBadges(): Promise<{
     };
   }
   const fallbackUrl = await resolveShardBaseUrl(document);
+  const defaultMode = await resolveDefaultAudienceMode();
   const t0 = performance.now();
   if (location.href !== trackedHrefForUnmatched) {
     trackedHrefForUnmatched = location.href;
@@ -600,7 +1060,7 @@ export async function scanAndInjectBadges(): Promise<{
     const entry = matches[gt.normalizedKey];
     if (!entry || anchorAlreadyHasBadge(gt.anchorElement)) continue;
     const renderMs = domScanElapsed + (performance.now() - tRenderStart);
-    mountShadowBadge(gt.anchorElement, entry, renderMs, shardOrigin);
+    mountShadowBadge(gt.anchorElement, entry, renderMs, shardOrigin, defaultMode);
     injected++;
   }
   const domAndRenderMs = domScanElapsed + (performance.now() - tRenderStart);
@@ -623,7 +1083,7 @@ if (typeof document !== "undefined" && document.documentElement) {
 
   if (extApi?.storage?.onChanged?.addListener) {
     extApi.storage.onChanged.addListener((changes: Record<string, unknown>) => {
-      if (SHARD_ORIGIN_STORAGE_KEY in changes) {
+      if (SHARD_ORIGIN_STORAGE_KEY in changes || AUDIENCE_MODE_STORAGE_KEY in changes) {
         clearInjectedBadges(document);
         void scanAndInjectBadges();
       }

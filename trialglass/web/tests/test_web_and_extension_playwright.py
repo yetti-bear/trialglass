@@ -218,7 +218,7 @@ def test_patient_view_traffic_lights_kanon_search_and_doctor_pdf_byte_exact_xref
     browser_instance,
     tmp_path: Path,
 ):
-    """Verify 6th-grade Patient View, controlled quick-pill input, k-anonymous fetches, and byte-exact 1-Page Doctor PDF."""
+    """Verify dual-audience Patient & Clinician modes, 3-category showcase, Harding safety bar, SVG timeline, and byte-exact Doctor PDF."""
     context = browser_instance.new_context(accept_downloads=True)
     page = context.new_page()
 
@@ -226,13 +226,36 @@ def test_patient_view_traffic_lights_kanon_search_and_doctor_pdf_byte_exact_xref
     page.on("request", lambda req: recorded_urls.append(req.url))
     page.goto(static_shard_server_url, wait_until="networkidle")
 
+    # Default landing state: Patient & Public mode on Wegovy / Semaglutide SELECT (PMID:37952131, NCT03574597)
     page.wait_for_selector('[data-testid="patient-audit-card"]')
-    assert page.locator('[data-testid="patient-search-input"]').input_value() == "PMID:26529159"
-    assert "RED" in page.locator('[data-testid="overall-traffic-badge"]').inner_text()
-    assert "NCT01146873" in page.locator('[data-testid="patient-audit-card"]').inner_text()
+    assert page.locator(".app-shell").get_attribute("data-audience-mode") == "patient"
+    assert page.locator('[data-testid="patient-search-input"]').input_value() == "PMID:37952131"
+    assert "NCT03574597" in page.locator('[data-testid="patient-audit-card"]').inner_text()
+    assert "6,145" in page.locator('[data-testid="harding-safety-visual"]').inner_text()
+    assert "349 per 1,000" in page.locator('[data-testid="harding-safety-visual"]').inner_text()
+    # Patient mode hides technical 5-element & SHA-256 matrix until Clinician mode is toggled
+    assert page.locator('[data-testid="verbatim-outcome-table"]').count() == 0
+    assert "Questions to Discuss With Your Doctor" in page.locator('[data-testid="doctor-questions-box"]').inner_text()
     assert "21st Century Cures Act" in page.locator('[data-testid="statutory-notice"]').inner_text()
 
-    page.locator('[data-testid="quick-pill-PMID:26551272"]').click()
+    # Verify Light <-> Dark theme toggle updates html[data-theme] cleanly
+    assert page.locator("html").get_attribute("data-theme") == "light"
+    page.locator('[data-testid="theme-toggle-btn"]').click()
+    assert page.locator("html").get_attribute("data-theme") == "dark"
+    page.locator('[data-testid="theme-toggle-btn"]').click()
+    assert page.locator("html").get_attribute("data-theme") == "light"
+
+    # Showcase Category Tab 2 -> COMPare Pediatric HIV Efavirenz RED benchmark (PMID:26529159)
+    page.locator('[data-testid="showcase-tab-goal_differences"]').click()
+    page.locator('[data-testid="showcase-card-PMID:26529159"]').click()
+    page.wait_for_function(
+        "() => document.querySelector('[data-testid=\"patient-search-input\"]')?.value === 'PMID:26529159' && document.querySelector('[data-testid=\"patient-audit-card\"]')?.textContent?.includes('NCT01146873')"
+    )
+    assert "RED" in page.locator('[data-testid="overall-traffic-badge"]').inner_text()
+
+    # Showcase Category Tab 1 -> SPRINT Blood Pressure (PMID:26551272)
+    page.locator('[data-testid="showcase-tab-household_safety"]').click()
+    page.locator('[data-testid="showcase-card-PMID:26551272"]').click()
     page.wait_for_function(
         "() => document.querySelector('[data-testid=\"patient-search-input\"]')?.value === 'PMID:26551272' && document.querySelector('[data-testid=\"patient-audit-card\"]')?.textContent?.includes('NCT01206062')"
     )
@@ -241,11 +264,75 @@ def test_patient_view_traffic_lights_kanon_search_and_doctor_pdf_byte_exact_xref
     page.locator('[data-testid="catalog-filter-btn"]').click()
     assert 1 <= page.locator('[data-testid="seed-catalog-table"] tbody tr').count() <= 10
 
+    # Verify action buttons live in dedicated toolbar outside `.facts-header`
+    assert page.locator(".facts-header button, .facts-header a.btn-outline").count() == 0
+    assert page.locator('[data-testid="facts-action-toolbar"] [data-testid="download-doctor-pdf-btn"]').count() == 1
+
+    # Verify reset + Multi-select Status/Goal pills below search bar + 2nd-click deactivation + SAE column sort + sticky header
+    page.locator('[data-testid="catalog-reset-all-btn"]').click()
+    th_pos = page.eval_on_selector('[data-testid="seed-catalog-table"] thead th', "el => getComputedStyle(el).position")
+    assert th_pos == "sticky"
+
+    page.locator('[data-testid="badge-pill-RED"]').click()
+    assert page.locator('[data-testid="badge-pill-RED"]').get_attribute("aria-pressed") == "true"
+    assert page.locator('[data-testid="seed-catalog-table"] tbody tr').first.inner_text().startswith("RED")
+
+    # Multi-select: adding YELLOW keeps RED active too; combining top_journals + sae_gap narrows further; 2nd click deactivates!
+    page.locator('[data-testid="badge-pill-YELLOW"]').click()
+    assert page.locator('[data-testid="badge-pill-RED"]').get_attribute("aria-pressed") == "true"
+    assert page.locator('[data-testid="badge-pill-YELLOW"]').get_attribute("aria-pressed") == "true"
+    page.locator('[data-testid="facet-chip-top_journals"]').click()
+    page.locator('[data-testid="facet-chip-sae_gap"]').click()
+    assert page.locator('[data-testid="facet-chip-top_journals"]').get_attribute("aria-pressed") == "true"
+    assert page.locator('[data-testid="facet-chip-sae_gap"]').get_attribute("aria-pressed") == "true"
+    # 2nd click on active facet pill deactivates it
+    page.locator('[data-testid="facet-chip-sae_gap"]').click()
+    assert page.locator('[data-testid="facet-chip-sae_gap"]').get_attribute("aria-pressed") == "false"
+
+    page.locator('[data-testid="sort-col-sae"]').click()
+    sae_nums = page.evaluate(
+        """() => Array.from(document.querySelectorAll('[data-testid="seed-catalog-table"] tbody tr td:last-child strong'))
+            .slice(0, 5)
+            .map(el => Number((el.textContent || '0').replace(/,/g, '')))"""
+    )
+    assert len(sae_nums) >= 2 and sae_nums[0] >= sae_nums[1] > 0
+
+    # Resize to an unfolded foldable inner-screen width (760x880, where `.top-nav` wraps onto 2 rows)
+    # and prove clicking a table row scrolls the Study Facts Box completely clear of `.top-nav`'s bottom edge!
+    page.set_viewport_size({"width": 760, "height": 880})
+    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(100)
+    clicked_pmid = page.locator('[data-testid="seed-catalog-table"] tbody tr').first.get_attribute("data-row-pmid")
+    assert clicked_pmid
+    page.locator('[data-testid="seed-catalog-table"] tbody tr').first.click()
+    page.wait_for_function(
+        f"() => document.querySelector('[data-testid=\"patient-audit-card\"]')?.textContent?.includes('PMID:{clicked_pmid}')"
+    )
+    # Wait for smooth scroll animation to settle, then verify 0.0px overlap between `.top-nav` bottom and `.facts-box-shell` top
+    page.wait_for_function(
+        """() => {
+            const nav = document.querySelector('.top-nav')?.getBoundingClientRect();
+            const card = document.querySelector('[data-testid="patient-audit-card"]')?.getBoundingClientRect();
+            return Boolean(nav && card && card.top >= nav.bottom + 8 && card.top <= nav.bottom + 36);
+        }""",
+        timeout=5000,
+    )
+    assert page.locator('[data-testid="floating-back-to-table-btn"]').count() == 1
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.locator('[data-testid="catalog-reset-all-btn"]').click()
+
     page.locator('[data-testid="patient-search-input"]').fill("Opdivo")
     page.locator('[data-testid="patient-search-btn"]').click()
     page.wait_for_function(
         "() => document.querySelector('[data-testid=\"kanon-receipt\"]')?.textContent?.includes('DRUG:opdivo')"
     )
+
+    # Toggle persistent header switch to Clinician & Researcher Mode
+    page.locator('[data-testid="mode-btn-clinician"]').click()
+    assert page.locator(".app-shell").get_attribute("data-audience-mode") == "clinician"
+    assert page.locator('[data-testid="longitudinal-timeline-card"] svg').count() == 1
+    assert page.locator('[data-testid="verbatim-outcome-table"]').count() == 1
+    assert page.locator('[data-testid="integer-sae-table"]').count() == 1
 
     page.locator('[data-testid="patient-search-input"]').fill("NCT04280705")
     page.locator('[data-testid="patient-search-btn"]').click()
@@ -744,16 +831,17 @@ def test_redteam_extension_untrusted_dom_hijack_blocked_and_hash_routing(
     hijack_badges = _get_closed_shadow_badges_via_cdp(context, page)
     assert hijack_badges[0]["href"].startswith("https://trialglass.org/#q=PMID:")
 
-    # Verify `#q=` hash routing works while `?q=` query-string routing is ignored and stripped (`Pass B P2`)
+    # Verify `#q=` & `#mode=` hash routing works while `?q=` query-string routing is ignored and stripped (`Pass B P2`)
     page.goto(f"{static_shard_server_url}/?q=NCT04280705", wait_until="networkidle")
     page.wait_for_selector('[data-testid="patient-audit-card"]')
     assert page.evaluate("() => window.location.search") == ""
-    assert page.locator('[data-testid="patient-search-input"]').input_value() == "PMID:26529159"
+    assert page.locator('[data-testid="patient-search-input"]').input_value() == "PMID:37952131"
 
-    page.goto(f"{static_shard_server_url}/#q=NCT04280705", wait_until="networkidle")
+    page.goto(f"{static_shard_server_url}/#q=NCT04280705&mode=clinician", wait_until="networkidle")
     page.wait_for_function(
         "() => document.querySelector('[data-testid=\"patient-audit-card\"]')?.textContent?.includes('NCT04280705')"
     )
+    assert page.locator(".app-shell").get_attribute("data-audience-mode") == "clinician"
     assert page.evaluate("() => window.location.search") == ""
     context.close()
 
@@ -873,10 +961,10 @@ def test_pass_b_redeploy_epoch_url_and_sw_isolation_prevents_stale_shard_poisoni
         import copy
         from trialglass.pipeline.shard_compiler import compile_static_shards
 
-        pref_26529159 = _sha256_prefix3("PMID:26529159")
-        shard_path = dist_dir / "pub_shard" / f"{pref_26529159}.json.br"
+        pref_37952131 = _sha256_prefix3("PMID:37952131")
+        shard_path = dist_dir / "pub_shard" / f"{pref_37952131}.json.br"
         shard_obj = json.loads(brotli.decompress(shard_path.read_bytes()).decode("utf-8"))
-        card_a = copy.deepcopy(shard_obj["records"]["PMID:26529159"])
+        card_a = copy.deepcopy(shard_obj["records"]["PMID:37952131"])
         all_raw_regs = json.loads((TRIALGLASS_ROOT / "data" / "raw" / "registry_history_raw.json").read_text(encoding="utf-8"))
         reg_map_mini = {card_a["nct_id"]: all_raw_regs[card_a["nct_id"]]}
 
@@ -893,7 +981,7 @@ def test_pass_b_redeploy_epoch_url_and_sw_isolation_prevents_stale_shard_poisoni
         assert epoch_b != mini_epoch_a, "Pass B1 P1 regression: non-catalog headline edit failed to rotate dataset_epoch!"
 
         shard_obj["dataset_epoch"] = epoch_b
-        shard_obj["records"]["PMID:26529159"] = card_b
+        shard_obj["records"]["PMID:37952131"] = card_b
         shard_path.write_bytes(brotli.compress(json.dumps(shard_obj).encode("utf-8"), quality=5))
 
         cat_path = dist_dir / "catalog_summary.json.br"
@@ -998,7 +1086,10 @@ def test_pass_b_real_unpacked_mv3_extension_background_worker_and_closed_shadow_
     `Origin: https://pubmed.ncbi.nlm.nih.gov` leaks.
     """
     ext_copy = tmp_path / "unpacked_ext"
-    shutil.copytree(EXTENSION_DIR, ext_copy)
+    unpacked_src = EXTENSION_DIR / "dist_unpacked"
+    assert unpacked_src.is_dir(), "Expected package_extension.py to emit clean dist_unpacked/ folder"
+    assert not any(p.name.startswith("_") for p in unpacked_src.rglob("*")), "Chrome rejects _-prefixed files in unpacked extensions!"
+    shutil.copytree(unpacked_src, ext_copy)
     profile_dir = tmp_path / "chromium_ext_profile"
     profile_dir.mkdir(parents=True, exist_ok=True)
     badge_index_json = brotli.decompress((TRIALGLASS_ROOT / "public_shards" / "badge_index.json.br").read_bytes()).decode("utf-8")
@@ -1092,3 +1183,102 @@ def test_pass_b_real_unpacked_mv3_extension_background_worker_and_closed_shadow_
         assert len(ct_badges) == 1, f"Expected 1 heading badge on ClinicalTrials.gov study page, got {len(ct_badges)}"
         assert len(seen_index_origins) == 1, f"Expected 1 cached index fetch across 2 navigations, got {len(seen_index_origins)}"
         ctx.close()
+
+
+def test_extension_dual_signal_pill_and_closed_shadow_popover_preview(
+    browser_instance,
+):
+    """Verify dual-signal human-readable pill (0 raw ALL_CAPS enums) and interactive closed-Shadow-DOM Study Facts popover."""
+    script_js = (EXTENSION_DIR / "content_badge.js").read_text(encoding="utf-8")
+    badge_index_json = brotli.decompress((TRIALGLASS_ROOT / "public_shards" / "badge_index.json.br").read_bytes()).decode("utf-8")
+    badge_index_obj = json.loads(badge_index_json)
+
+    mock_bg = f"""
+        const __BG_INDEX__ = {json.dumps(badge_index_obj)};
+        window.chrome = {{
+            runtime: {{
+                id: 'trialglass-popover-test',
+                sendMessage: (msg, cb) => {{
+                    if (msg && msg.type === 'TRIALGLASS_BATCH_LOOKUP') {{
+                        const found = {{}};
+                        for (const k of (msg.keys || [])) {{
+                            const idx = __BG_INDEX__.keys[k];
+                            if (typeof idx === 'number' && __BG_INDEX__.entries[idx]) found[k] = __BG_INDEX__.entries[idx];
+                        }}
+                        cb({{ shardOrigin: 'https://trialglass.org', matches: found }});
+                    }}
+                }}
+            }}
+        }};
+    """
+
+    context = browser_instance.new_context()
+    page = context.new_page()
+    pubmed_select_html = """<!DOCTYPE html>
+    <html>
+      <head><meta name="citation_pmid" content="37952131" /></head>
+      <body>
+        <h1 class="heading-title">Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes</h1>
+      </body>
+    </html>"""
+    page.route("https://pubmed.ncbi.nlm.nih.gov/**", lambda r: r.fulfill(status=200, content_type="text/html", body=pubmed_select_html))
+    page.goto("https://pubmed.ncbi.nlm.nih.gov/37952131/")
+    page.evaluate(mock_bg)
+    page.evaluate(script_js)
+    page.wait_for_selector(".trialglass-badge-host")
+
+    # Click the badge host via real mouse coordinates -> opens closed-Shadow-DOM popover on-page without leaving PubMed
+    box = page.locator(".trialglass-badge-host").first.bounding_box()
+    assert box is not None
+    page.mouse.click(box["x"] + 16, box["y"] + box["height"] / 2)
+    assert page.url == "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+
+    cdp = context.new_cdp_session(page)
+    doc = cdp.send("DOM.getDocument", {"depth": -1, "pierce": True})
+    text_values: List[str] = []
+    popover_found_visible = False
+
+    def _collect(node: Dict[str, Any]) -> None:
+        nonlocal popover_found_visible
+        attrs_list = node.get("attributes") or []
+        attrs = {attrs_list[i]: attrs_list[i + 1] for i in range(0, len(attrs_list) - 1, 2)}
+        if attrs.get("data-testid") == "trialglass-extension-popover" and "hidden" not in attrs:
+            popover_found_visible = True
+        if node.get("nodeValue"):
+            text_values.append(str(node["nodeValue"]))
+        for ch in node.get("children") or []:
+            _collect(ch)
+        for sr in node.get("shadowRoots") or []:
+            _collect(sr)
+
+    _collect(doc["root"])
+    cdp.detach()
+
+    joined_shadow_text = " ".join(text_values)
+    assert popover_found_visible is True, "Expected closed-Shadow-DOM Study Facts popover to open on badge click"
+    assert "Goal Matches" in joined_shadow_text
+    assert "6,145 Registry SAEs" in joined_shadow_text
+    assert "Clinical Study Facts" in joined_shadow_text
+    assert "CONSISTENT_PRE_REGISTERED" not in joined_shadow_text, "Patient popover/pill must not leak raw ALL_CAPS status enums!"
+
+    # Pressing Escape closes the popover cleanly
+    page.keyboard.press("Escape")
+    cdp2 = context.new_cdp_session(page)
+    doc2 = cdp2.send("DOM.getDocument", {"depth": -1, "pierce": True})
+    still_open = False
+
+    def _check_closed(node: Dict[str, Any]) -> None:
+        nonlocal still_open
+        attrs_list = node.get("attributes") or []
+        attrs = {attrs_list[i]: attrs_list[i + 1] for i in range(0, len(attrs_list) - 1, 2)}
+        if attrs.get("data-testid") == "trialglass-extension-popover" and "hidden" not in attrs:
+            still_open = True
+        for ch in node.get("children") or []:
+            _check_closed(ch)
+        for sr in node.get("shadowRoots") or []:
+            _check_closed(sr)
+
+    _check_closed(doc2["root"])
+    cdp2.detach()
+    assert still_open is False, "Expected Escape key to close the Shadow-DOM popover"
+    context.close()

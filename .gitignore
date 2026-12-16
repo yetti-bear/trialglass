@@ -23,9 +23,10 @@ trialglass/data/raw/
 trialglass/public_shards/
 trialglass/pages_dist/
 
-# Keep packaged v2.0.0 Chrome + Firefox Manifest V3 release .zip tracked
+# Keep packaged v2.0.0 Chrome + Firefox Manifest V3 release .zip tracked; ignore unpacked dev dir
 *.zip
 !trialglass/extension/*.zip
+trialglass/extension/dist_unpacked/
 
 # Playwright & Test Artifacts
 playwright-report/

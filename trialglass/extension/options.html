@@ -3,22 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TrialGlass v2.0.0 — Shard Origin &amp; Privacy Settings</title>
+    <title>TrialGlass™ v2.0.0 — Audience Mode &amp; Shard Settings</title>
     <style>
       body {
         margin: 0;
         padding: 14px 16px;
-        min-width: 360px;
+        min-width: 370px;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: #f6f8fb;
+        background: #f7f6f2;
         color: #101828;
         font-size: 13px;
         line-height: 1.45;
       }
       h1 {
-        margin: 0 0 4px;
-        font-size: 15px;
-        color: #0f2942;
+        margin: 0 0 3px;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        color: #0c233c;
       }
       .sub {
         margin: 0 0 12px;
@@ -27,22 +28,26 @@
       }
       .card {
         background: #ffffff;
-        border: 1px solid #d0d5dd;
+        border: 1px solid #d5d9e2;
         border-radius: 8px;
         padding: 12px;
+        margin-bottom: 10px;
       }
       label {
         display: block;
         font-weight: 700;
         margin-bottom: 5px;
+        color: #0c233c;
       }
-      input[type="url"] {
+      input[type="url"], select {
         width: 100%;
         box-sizing: border-box;
         padding: 7px 9px;
-        border: 1.5px solid #d0d5dd;
+        border: 1.5px solid #cbd5e1;
         border-radius: 6px;
         font-size: 13px;
+        background: #ffffff;
+        color: #101828;
       }
       .actions {
         display: flex;
@@ -55,28 +60,28 @@
         font-weight: 700;
         font-size: 12px;
         cursor: pointer;
-        border: 1px solid #0f2942;
+        border: 1px solid #0c233c;
       }
       .primary {
-        background: #175cd3;
+        background: #155eef;
         color: #ffffff;
-        border-color: #175cd3;
+        border-color: #155eef;
       }
       .secondary {
         background: #ffffff;
-        color: #0f2942;
+        color: #0c233c;
       }
       .status {
         margin-top: 8px;
         font-size: 12px;
         font-weight: 600;
-        color: #05603a;
+        color: #065f46;
       }
       .status.err {
         color: #912018;
       }
       .notice {
-        margin-top: 10px;
+        margin-top: 8px;
         font-size: 11px;
         color: #475467;
       }
@@ -84,9 +89,15 @@
   </head>
   <body>
     <h1>TrialGlass&trade; v2.0.0</h1>
-    <p class="sub">Zero-account clinical-trial registry &amp; safety comparison badges</p>
+    <p class="sub">Zero-account clinical study facts &amp; federal safety badges</p>
     <div class="card">
-      <label for="shard-origin-input">Static Badge Index &amp; Shard Origin URL</label>
+      <label for="default-mode-select">Default Popover &amp; Observatory Audience View</label>
+      <select id="default-mode-select" data-testid="default-mode-select">
+        <option value="patient">Patient &amp; Public (Plain-Language Study Facts Box)</option>
+        <option value="clinician">Clinician &amp; Researcher (CONSORT 5-Element &amp; Integer Proof)</option>
+      </select>
+
+      <label for="shard-origin-input" style="margin-top: 10px;">Static Badge Index &amp; Shard Origin URL</label>
       <input
         id="shard-origin-input"
         data-testid="shard-origin-input"
@@ -95,7 +106,7 @@
       />
       <div class="actions">
         <button id="save-origin-btn" data-testid="save-origin-btn" class="primary" type="button">
-          Save Shard Origin
+          Save Settings
         </button>
         <button id="reset-origin-btn" data-testid="reset-origin-btn" class="secondary" type="button">
           Reset Default

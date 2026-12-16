@@ -28,6 +28,27 @@ function appendChildren(parent: Node, children: Child | Child[]): void {
   }
 }
 
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const SVG_TAGS = new Set([
+  "svg",
+  "g",
+  "path",
+  "rect",
+  "circle",
+  "ellipse",
+  "line",
+  "polyline",
+  "polygon",
+  "text",
+  "tspan",
+  "defs",
+  "linearGradient",
+  "stop",
+  "clipPath",
+  "title",
+  "desc",
+]);
+
 export function h(
   tag: string | ComponentFn,
   // deno-lint-ignore no-explicit-any
@@ -37,14 +58,19 @@ export function h(
   if (typeof tag === "function") {
     return tag({ ...(props ?? {}), children });
   }
-  const el = document.createElement(tag);
+  const isSvg = SVG_TAGS.has(tag);
+  const el = isSvg ? document.createElementNS(SVG_NAMESPACE, tag) : document.createElement(tag);
   if (props) {
     for (const [k, v] of Object.entries(props)) {
       if (v === null || v === undefined || v === false) continue;
       if (k === "className" || k === "class") {
-        el.className = String(v);
+        if (isSvg) {
+          el.setAttribute("class", String(v));
+        } else {
+          (el as HTMLElement).className = String(v);
+        }
       } else if (k === "style" && typeof v === "object") {
-        Object.assign(el.style, v);
+        Object.assign((el as HTMLElement).style, v);
       } else if (k.startsWith("on") && typeof v === "function") {
         el.addEventListener(k.slice(2).toLowerCase(), v);
       } else if (k === "htmlFor") {

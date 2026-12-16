@@ -1,5 +1,5 @@
 /**
- * TrialGlass Zero-Server Mobile-First PWA Entrypoint (`web/src/main.tsx`).
+ * TrialGlass Zero-Server Mobile-First Dual-Audience Observatory Entrypoint (`web/src/main.tsx`).
  */
 
 import { h, mount } from "./lib/dom_jsx.ts";
@@ -29,11 +29,30 @@ import {
   verifyByteExactManuscriptQuote,
   WebGpuHydrationState,
 } from "./lib/peer_review_gpu.ts";
-import { PatientView } from "./components/PatientView.tsx";
+import {
+  ActiveCatalogFacet,
+  AudienceMode,
+  BadgeColor,
+  CatalogBadgeFilter,
+  CatalogFacet,
+  CatalogSortKey,
+  PatientView,
+  ShowcaseCategoryId,
+} from "./components/PatientView.tsx";
 import { PeerReviewDropzone } from "./components/PeerReviewDropzone.tsx";
 
 interface AppState {
   activeTab: "patient" | "peer_review";
+  audienceMode: AudienceMode;
+  theme: "light" | "dark";
+  showcaseCategory: ShowcaseCategoryId;
+  selectedFacets: ActiveCatalogFacet[];
+  selectedBadges: BadgeColor[];
+  catalogSort: CatalogSortKey;
+  selectedFromTablePmid: string | null;
+  factsFlashActive: boolean;
+  resetTableScrollOnNextRender: boolean;
+  actionFeedback: string | null;
   query: string;
   loading: boolean;
   searchError: string | null;
@@ -56,9 +75,21 @@ interface AppState {
   webGpuHydration: WebGpuHydrationState;
 }
 
+const DEFAULT_SHOWCASE_QUERY = "PMID:37952131"; // Wegovy / Semaglutide SELECT (NEJM 2023)
+
 const state: AppState = {
   activeTab: "patient",
-  query: "PMID:26529159",
+  audienceMode: "patient",
+  theme: "light",
+  showcaseCategory: "household_safety",
+  selectedFacets: [],
+  selectedBadges: [],
+  catalogSort: "default",
+  selectedFromTablePmid: null,
+  factsFlashActive: false,
+  resetTableScrollOnNextRender: false,
+  actionFeedback: null,
+  query: DEFAULT_SHOWCASE_QUERY,
   loading: false,
   searchError: null,
   activeCard: null,
@@ -80,57 +111,263 @@ const state: AppState = {
   webGpuHydration: getWebGpuHydrationState(),
 };
 
+function syncAudienceModeInHash(nextMode: AudienceMode): void {
+  state.audienceMode = nextMode;
+  try {
+    if (globalThis.history?.replaceState) {
+      const hashRaw = (globalThis.location.hash || "").replace(/^#\/?/, "");
+      const params = new URLSearchParams(hashRaw);
+      if (params.has("q") || params.has("tab") || nextMode === "clinician") {
+        params.set("mode", nextMode);
+        const serialized = params.toString();
+        globalThis.history.replaceState(
+          null,
+          "",
+          `${globalThis.location.pathname}${globalThis.location.search}${serialized ? `#${serialized}` : ""}`,
+        );
+      }
+    }
+  } catch {
+    // Ignore history state restrictions in sandboxed contexts
+  }
+  renderApp();
+}
+
+function handleExportAuditJson(card: PubAuditCard): void {
+  try {
+    const blob = new Blob([JSON.stringify(card, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `TrialGlass_${card.nct_id}_PMID_${card.pmid}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    state.actionFeedback = `Exported ${card.nct_id} JSON`;
+    renderApp();
+  } catch {
+    state.actionFeedback = "Export unavailable in current browser context";
+    renderApp();
+  }
+}
+
+async function handleCopyCitation(card: PubAuditCard): Promise<void> {
+  const summary =
+    `TrialGlass Public-Record Comparison: ${card.title} (${card.journal} ${card.pub_year}; PMID:${card.pmid}; ${card.nct_id}). ` +
+    `Outcome status: ${card.outcome_audit.status}. Federal safety table: ${card.sae_audit.registry.total_serious_affected} participants with SAEs / ` +
+    `${card.sae_audit.registry.num_at_risk} at risk (${card.sae_audit.registry.total_deaths_affected} deaths). https://trialglass.org/#q=PMID:${card.pmid}&mode=clinician`;
+  try {
+    await navigator.clipboard.writeText(summary);
+    state.actionFeedback = "Copied citation & summary to clipboard";
+  } catch {
+    state.actionFeedback = `Share link: https://trialglass.org/#q=PMID:${card.pmid}&mode=clinician`;
+  }
+  renderApp();
+}
+
+function applyDocumentTheme(nextTheme: "light" | "dark"): void {
+  state.theme = nextTheme;
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.setAttribute("data-theme", nextTheme);
+  }
+}
+
+function measureStickyHeaderOffsetPx(): number {
+  if (typeof document === "undefined") return 20;
+  const navEl = document.querySelector(".top-nav") as HTMLElement | null;
+  if (!navEl) return 20;
+  const computed = globalThis.getComputedStyle?.(navEl);
+  if (computed && computed.position !== "sticky" && computed.position !== "fixed") {
+    return 16;
+  }
+  const h = Math.ceil(navEl.getBoundingClientRect().height);
+  const offset = h > 0 ? h + 16 : 96;
+  document.documentElement?.style.setProperty("--sticky-nav-offset", `${offset}px`);
+  return offset;
+}
+
+async function handleSelectStudyFromTable(pmid: string): Promise<void> {
+  state.selectedFromTablePmid = pmid;
+  await runPatientSearch(`PMID:${pmid}`);
+  state.factsFlashActive = true;
+  renderApp();
+
+  // Measure live sticky top-nav height AFTER DOM commit so wrapped multi-row mobile/foldable headers never clip the Study Facts Box
+  const scrollFactsIntoClearView = () => {
+    const factsEl = document.querySelector('[data-testid="patient-audit-card"]') as HTMLElement | null;
+    if (!factsEl) return;
+    const offsetPx = measureStickyHeaderOffsetPx();
+    const rect = factsEl.getBoundingClientRect();
+    const targetY = Math.max(0, globalThis.scrollY + rect.top - offsetPx);
+    globalThis.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  if (typeof globalThis.requestAnimationFrame === "function") {
+    globalThis.requestAnimationFrame(() => scrollFactsIntoClearView());
+  } else {
+    scrollFactsIntoClearView();
+  }
+
+  setTimeout(() => {
+    if (state.factsFlashActive) {
+      state.factsFlashActive = false;
+      renderApp();
+    }
+  }, 1150);
+}
+
+function handleJumpBackToTableRow(): void {
+  const activePmid = state.activeCard?.pmid;
+  if (!activePmid) return;
+
+  // Check if activePmid is already rendered in the visible table; if filtered out, clear filters or expand limit so it's visible
+  let rowEl = document.querySelector(`[data-row-pmid="${activePmid}"]`) as HTMLElement | null;
+  if (!rowEl) {
+    const idxInAll = state.catalog.findIndex((c) => c.pmid === activePmid);
+    if (idxInAll >= 0) {
+      state.selectedBadges = [];
+      state.selectedFacets = [];
+      state.catalogFilter = "";
+      state.catalogSort = "default";
+      if (idxInAll >= state.catalogVisibleLimit) {
+        state.catalogVisibleLimit = idxInAll + 50;
+      }
+      renderApp();
+      rowEl = document.querySelector(`[data-row-pmid="${activePmid}"]`) as HTMLElement | null;
+    }
+  }
+
+  const sectionEl = document.getElementById("census-explorer-section");
+  if (sectionEl) {
+    const offsetPx = measureStickyHeaderOffsetPx();
+    const sRect = sectionEl.getBoundingClientRect();
+    const targetPageY = Math.max(0, globalThis.scrollY + sRect.top - offsetPx);
+    globalThis.scrollTo({ top: targetPageY, behavior: "smooth" });
+  }
+
+  const viewportEl = document.querySelector(".catalog-table-viewport") as HTMLElement | null;
+  if (viewportEl && rowEl) {
+    const targetScrollTop = Math.max(0, rowEl.offsetTop - viewportEl.clientHeight / 2 + rowEl.offsetHeight / 2);
+    viewportEl.scrollTo({ top: targetScrollTop, behavior: "smooth" });
+  }
+}
+
 function renderApp(): void {
   const root = document.getElementById("app");
   if (!root) return;
 
+  const prevViewport = root.querySelector(".catalog-table-viewport") as HTMLElement | null;
+  const savedTableScrollTop = state.resetTableScrollOnNextRender ? 0 : (prevViewport ? prevViewport.scrollTop : null);
+  state.resetTableScrollOnNextRender = false;
+
+  applyDocumentTheme(state.theme);
   const airGap = getAirGapAuditState();
+  const isClinician = state.audienceMode === "clinician";
 
   const view = (
-    <div className="app-shell">
+    <div className="app-shell" data-audience-mode={state.audienceMode}>
       <header className="top-nav">
-        <div className="brand">
-          <span className="brand-mark">TG</span>
-          <div>
-            <h1>TrialGlass&trade;</h1>
-            <p>Global Clinical-Trial Outcome-Switching &amp; Serious-Adverse-Event Counter-Protocol</p>
+        <div className="top-nav-inner">
+          <div className="brand">
+            <span className="brand-mark">TG</span>
+            <div>
+              <h1>TrialGlass&trade;</h1>
+              <p>
+                {isClinician
+                  ? "Longitudinal ClinicalTrials.gov / AACT Outcome & Deterministic SAE Observatory"
+                  : "Plain-Language Clinical Study Facts & Official U.S. Federal Safety Records"}
+              </p>
+            </div>
+          </div>
+
+          <div className="header-controls">
+            <div
+              className="audience-switch"
+              role="group"
+              aria-label="Select reading audience mode"
+              data-testid="audience-mode-switch"
+            >
+              <span className="audience-label">View:</span>
+              <button
+                type="button"
+                data-testid="mode-btn-patient"
+                aria-pressed={String(state.audienceMode === "patient")}
+                className={state.audienceMode === "patient" ? "mode-btn active" : "mode-btn"}
+                onClick={() => syncAudienceModeInHash("patient")}
+              >
+                Patient &amp; Public
+              </button>
+              <button
+                type="button"
+                data-testid="mode-btn-clinician"
+                aria-pressed={String(state.audienceMode === "clinician")}
+                className={state.audienceMode === "clinician" ? "mode-btn active" : "mode-btn"}
+                onClick={() => syncAudienceModeInHash("clinician")}
+              >
+                Clinician &amp; Researcher
+              </button>
+            </div>
+
+            <button
+              type="button"
+              data-testid="theme-toggle-btn"
+              aria-pressed={String(state.theme === "dark")}
+              aria-label={state.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="theme-toggle-btn"
+              onClick={() => {
+                applyDocumentTheme(state.theme === "dark" ? "light" : "dark");
+                renderApp();
+              }}
+            >
+              {state.theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+            </button>
+
+            <nav className="tab-switcher" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                data-testid="tab-patient-view"
+                aria-selected={String(state.activeTab === "patient")}
+                className={state.activeTab === "patient" ? "tab-btn active" : "tab-btn"}
+                onClick={() => {
+                  state.activeTab = "patient";
+                  renderApp();
+                }}
+              >
+                Published Studies
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-testid="tab-peer-review"
+                aria-selected={String(state.activeTab === "peer_review")}
+                className={state.activeTab === "peer_review" ? "tab-btn active" : "tab-btn"}
+                onClick={() => {
+                  state.activeTab = "peer_review";
+                  void hydratePdfJsRuntime();
+                  renderApp();
+                }}
+              >
+                Peer-Review PDF Check
+              </button>
+            </nav>
           </div>
         </div>
-        <nav className="tab-switcher" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            data-testid="tab-patient-view"
-            aria-selected={String(state.activeTab === "patient")}
-            className={state.activeTab === "patient" ? "tab-btn active" : "tab-btn"}
-            onClick={() => {
-              state.activeTab = "patient";
-              renderApp();
-            }}
-          >
-            Plain-Language Patient &amp; Clinician View
-          </button>
-          <button
-            type="button"
-            role="tab"
-            data-testid="tab-peer-review"
-            aria-selected={String(state.activeTab === "peer_review")}
-            className={state.activeTab === "peer_review" ? "tab-btn active" : "tab-btn"}
-            onClick={() => {
-              state.activeTab = "peer_review";
-              void hydratePdfJsRuntime();
-              renderApp();
-            }}
-          >
-            Air-Gapped Local Peer-Review PDF Tab
-          </button>
-        </nav>
       </header>
 
       <main className="main-container">
         {state.activeTab === "patient"
           ? (
             <PatientView
+              audienceMode={state.audienceMode}
+              showcaseCategory={state.showcaseCategory}
+              selectedFacets={state.selectedFacets}
+              selectedBadges={state.selectedBadges}
+              catalogSort={state.catalogSort}
+              selectedFromTablePmid={state.selectedFromTablePmid}
+              factsFlashActive={state.factsFlashActive}
+              actionFeedback={state.actionFeedback}
               query={state.query}
               loading={state.loading}
               error={state.searchError}
@@ -140,10 +377,59 @@ function renderApp(): void {
               catalog={state.catalog}
               catalogFilter={state.catalogFilter}
               catalogVisibleLimit={state.catalogVisibleLimit}
+              onAudienceModeChange={(m) => syncAudienceModeInHash(m)}
+              onShowcaseCategoryChange={(cat) => {
+                state.showcaseCategory = cat;
+                renderApp();
+              }}
+              onToggleCatalogFacet={(facet) => {
+                if (facet === "all") {
+                  state.selectedFacets = [];
+                } else if (state.selectedFacets.includes(facet)) {
+                  state.selectedFacets = state.selectedFacets.filter((f) => f !== facet);
+                } else {
+                  state.selectedFacets = [...state.selectedFacets, facet];
+                }
+                state.catalogVisibleLimit = 100;
+                state.resetTableScrollOnNextRender = true;
+                renderApp();
+              }}
+              onToggleCatalogBadge={(badge) => {
+                if (badge === "ALL") {
+                  state.selectedBadges = [];
+                } else if (state.selectedBadges.includes(badge)) {
+                  state.selectedBadges = state.selectedBadges.filter((b) => b !== badge);
+                } else {
+                  state.selectedBadges = [...state.selectedBadges, badge];
+                }
+                state.catalogVisibleLimit = 100;
+                state.resetTableScrollOnNextRender = true;
+                renderApp();
+              }}
+              onCatalogSortChange={(sortKey) => {
+                state.catalogSort = sortKey;
+                state.catalogVisibleLimit = 100;
+                state.resetTableScrollOnNextRender = true;
+                renderApp();
+              }}
+              onResetAllCatalogFilters={() => {
+                state.selectedBadges = [];
+                state.selectedFacets = [];
+                state.catalogSort = "default";
+                state.catalogFilter = "";
+                state.catalogVisibleLimit = 100;
+                state.resetTableScrollOnNextRender = true;
+                renderApp();
+              }}
+              onSelectFromTable={(pmid) => void handleSelectStudyFromTable(pmid)}
+              onJumpBackToTableRow={() => handleJumpBackToTableRow()}
+              onExportJson={(card) => handleExportAuditJson(card)}
+              onCopyCitation={(card) => void handleCopyCitation(card)}
               onSearch={(q: string) => void runPatientSearch(q)}
               onCatalogFilterChange={(val: string) => {
                 state.catalogFilter = val;
                 state.catalogVisibleLimit = 100;
+                state.resetTableScrollOnNextRender = true;
                 renderApp();
               }}
               onCatalogShowMore={() => {
@@ -154,6 +440,7 @@ function renderApp(): void {
           )
           : (
             <PeerReviewDropzone
+              audienceMode={state.audienceMode}
               processing={state.prProcessing}
               sealingPending={state.prSealingPending}
               statusMessage={state.prStatus}
@@ -196,26 +483,42 @@ function renderApp(): void {
       <footer
         className="statutory-footer"
         data-testid="creator-license-footer"
-        style="max-width: 1120px; margin: 1.5rem auto 2rem; padding: 0.75rem 1.25rem; text-align: center;"
+        style="max-width: 1220px; margin: 1.5rem auto 2.25rem; padding: 0.9rem 1.35rem; text-align: center;"
       >
-        <strong>TrialGlass&trade;</strong> &mdash; Created &amp; Authored by <strong>Jordan R.D. Yettick</strong> &bull;{" "}
-        Code: <code>AGPL-3.0-only</code> (Commercial Dual-License Reserved) &bull;{" "}
-        Dataset: <code>CC-BY-NC-4.0</code> &bull;{" "}
-        <a href="/privacy" style="color: inherit;">Privacy Policy</a> &bull;{" "}
-        <a href="https://github.com/yetti-bear/trialglass" target="_blank" rel="noopener noreferrer" style="color: inherit;">
-          GitHub
-        </a>
+        <div>
+          <strong>TrialGlass&trade;</strong> &mdash; Created &amp; Authored by <strong>Jordan R.D. Yettick</strong> &bull;{" "}
+          Software: <code>AGPL-3.0-only</code> (Commercial Dual-License Reserved) &bull;{" "}
+          Dataset: <code>CC-BY-NC-4.0</code> &bull;{" "}
+          <a href="/downloads/trialglass-mv3-v2.0.0.zip" style="color: inherit;">Browser Extension (.zip)</a> &bull;{" "}
+          <a href="/privacy" style="color: inherit;">Privacy Policy</a> &bull;{" "}
+          <a href="https://github.com/yetti-bear/trialglass" target="_blank" rel="noopener noreferrer" style="color: inherit;">
+            GitHub
+          </a>
+        </div>
+        <div style="margin-top: 0.35rem; font-size: 0.75rem; color: var(--muted);">
+          Third-party medication names are the property of their respective owners and are referenced solely for nominative
+          identification of public clinical-trial records; TrialGlass&trade; is independent and unaffiliated with any
+          pharmaceutical sponsor.
+        </div>
       </footer>
     </div>
   );
 
   mount(root, view);
+  measureStickyHeaderOffsetPx();
+  if (savedTableScrollTop !== null && savedTableScrollTop > 0) {
+    const nextViewport = root.querySelector(".catalog-table-viewport") as HTMLElement | null;
+    if (nextViewport) {
+      nextViewport.scrollTop = savedTableScrollTop;
+    }
+  }
 }
 
 async function runPatientSearch(rawQuery: string): Promise<void> {
   state.query = rawQuery;
   state.loading = true;
   state.searchError = null;
+  state.actionFeedback = null;
   renderApp();
 
   try {
@@ -225,7 +528,6 @@ async function runPatientSearch(rawQuery: string): Promise<void> {
     if (res.card) {
       state.activeCard = res.card;
     } else {
-      // Fallback fuzzy match against locally loaded catalog_summary if user typed partial drug/condition phrase
       const lowQ = rawQuery.trim().toLowerCase();
       const fuzzy = state.catalog.find(
         (it) =>
@@ -240,7 +542,9 @@ async function runPatientSearch(rawQuery: string): Promise<void> {
         state.activeCard = res2.card;
       } else {
         state.activeCard = null;
-        state.searchError = `No trial card matched "${rawQuery}" in shard /pub_shard/${res.shardPrefix}.json.br.`;
+        state.searchError = state.audienceMode === "clinician"
+          ? `No trial card matched "${rawQuery}" in shard /pub_shard/${res.shardPrefix}.json.br.`
+          : `No completed trial in the 2017–2026 U.S. Federal Census matched "${rawQuery}". Try a drug name (e.g., Semaglutide, Tirzepatide, Opdivo), NCT ID, or PubMed PMID.`;
       }
     }
   } catch (err) {
@@ -333,7 +637,6 @@ async function handlePeerReviewPdf(file: File): Promise<void> {
   renderApp();
 
   try {
-    // Phase 1: Ensure local PDF.js worker is hydrated in RAM prior to CSP network lock
     await hydratePdfJsRuntime();
     if (state.prSealingPending) {
       state.prSealingPending = false;
@@ -343,7 +646,6 @@ async function handlePeerReviewPdf(file: File): Promise<void> {
     const buf = await file.arrayBuffer();
     const pdfBytes = new Uint8Array(buf);
 
-    // Step 2: Pre-PDF.js pure-RAM candidate stream peek + optional reviewer-entered NCT -> prefetch /reg_shard/{3_hex}.json.br
     state.prStatus = "Step 2/4: Scanning local ArrayBuffer for candidate NCT IDs & prefetching 12-bit /reg_shard/{3_hex}...";
     renderApp();
 
@@ -368,18 +670,14 @@ async function handlePeerReviewPdf(file: File): Promise<void> {
       }
     }
 
-    // Step 3: Phase 2 Runtime Air-Gap Seal — MUST run strictly BEFORE PDF.js parses manuscript pages!
     state.prStatus = "Step 3/4: Injecting dynamic <meta Content-Security-Policy connect-src 'none'; worker-src 'none'> air-gap lock...";
     sealCspAirGap();
     renderApp();
 
-    // Step 4: Run PDF.js deterministic section-slicer (<=1,500 tokens) & local 5-element diff under connect-src 'none'
     state.prStatus = "Step 4/4: Running air-gapped PDF.js section-slicer (<=1,500 tokens) & local CONSORT 5-element diff...";
     renderApp();
 
     const sliced = await sliceManuscriptPdf(pdfBytes, 1500);
-    // Security Invariant (`Pass B P1 #5`): NEVER trust an unrendered `peekedNcts` stream over `PDF.js` rendered `sliced.nctIds`!
-    // Unreferenced decoy PDF streams (`BT (NCT...) Tj ET`) are absent from `sliced.nctIds` and are therefore ignored.
     let resolvedNct: string | null = null;
     if (manualNct && (sliced.nctIds.length === 0 || sliced.nctIds.includes(manualNct))) {
       resolvedNct = manualNct;
@@ -432,7 +730,6 @@ async function handlePeerReviewPdf(file: File): Promise<void> {
 }
 
 async function bootstrap(): Promise<void> {
-  // Expose deterministic WebGPU pre-hydration & quote-verification hooks for browser inspection & Playwright verification
   // deno-lint-ignore no-explicit-any
   (globalThis as any).__TrialGlassWebGpuApi = {
     MAX_WEBGPU_VRAM_MB,
@@ -451,7 +748,6 @@ async function bootstrap(): Promise<void> {
     },
   };
 
-  // Register Offline-Only Service Worker Fetch Firewall (`AGENTS.md` Rule 2.3 Phase 1)
   if ("serviceWorker" in navigator) {
     try {
       await navigator.serviceWorker.register("/sw.js", { scope: "/" });
@@ -460,12 +756,19 @@ async function bootstrap(): Promise<void> {
     }
   }
 
-  // Enforce privacy-preserving URL hash fragments ONLY (`#q=PMID:...` / `#tab=peer-review`) so trial queries NEVER enter HTTP request URLs (`Pass B P2`).
   const hashRaw = (globalThis.location.hash || "").replace(/^#\/?/, "");
   const hashParams = new URLSearchParams(hashRaw);
   const searchParams = new URLSearchParams(globalThis.location.search);
   const requestedTab = hashParams.get("tab") ?? searchParams.get("tab");
   const requestedQuery = hashParams.get("q");
+  const requestedMode = hashParams.get("mode");
+  if (requestedMode === "clinician" || requestedMode === "patient") {
+    state.audienceMode = requestedMode;
+  }
+  const requestedTheme = hashParams.get("theme");
+  if (requestedTheme === "dark" || requestedTheme === "light") {
+    applyDocumentTheme(requestedTheme);
+  }
 
   if (searchParams.has("q") && globalThis.history?.replaceState) {
     searchParams.delete("q");
@@ -475,11 +778,20 @@ async function bootstrap(): Promise<void> {
 
   globalThis.addEventListener?.("hashchange", () => {
     const nextHash = new URLSearchParams((globalThis.location.hash || "").replace(/^#\/?/, ""));
+    const nextMode = nextHash.get("mode");
+    if ((nextMode === "clinician" || nextMode === "patient") && nextMode !== state.audienceMode) {
+      state.audienceMode = nextMode;
+      renderApp();
+    }
     const hq = nextHash.get("q");
     if (hq && hq !== state.query) {
       state.activeTab = "patient";
       void runPatientSearch(hq);
     }
+  });
+
+  globalThis.addEventListener?.("resize", () => {
+    measureStickyHeaderOffsetPx();
   });
 
   if (requestedTab === "peer-review" || requestedTab === "peer_review") {
